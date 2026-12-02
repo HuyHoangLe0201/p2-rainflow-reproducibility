@@ -20,7 +20,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-submission-2026-12-02 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-fch2rail-native-2026-12-02 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -79,6 +79,18 @@ Run the following standard-library check from the same PowerShell session and di
 ~~~
 
 The audit rebuilds the service and budget decisions from the recorded phasewise current errors, signed work and device charges. It combines all 29 completed, positive-weight Peng settings using the common guards with each of the original and expanded catalogues. It repeats selection using the fixed thermal reference and a reference recomputed from each pool. The [result](P2_Reviewer_Reproducibility/pool-audit.json) contains the counts of settings and distinct switching sequences used in the paper.
+
+### FCH2Rail validation on the source clock
+
+The source-time trials replay 0–194 s and a previously unused interval at 662–882 s. Both come from the same DLR simulated trajectory. The original power-to-current mapping, 27 switching configurations and decision boundaries are retained. The simulations also test three previously fixed Peng settings. The source-time runs can take appreciably longer than the compressed runs. They save summary records and action digests.
+
+~~~powershell
+& $Python -I -B fch_native.py . native194 (Join-Path $run 'native194.json') --workers 4
+& $Python -I -B fch_native.py . heldout220 (Join-Path $run 'heldout220.json') --workers 4
+& $Python -I -B verify_native.py (Join-Path $run 'native194.json') (Join-Path $run 'heldout220.json')
+~~~
+
+The standard-library verifier also checks the archived [194 s results](P2_Reviewer_Reproducibility/native194.json) and [held-out 220 s results](P2_Reviewer_Reproducibility/heldout220.json) without rerunning the full simulation. It reconstructs service matching and the original, pooled and rebased selections.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
