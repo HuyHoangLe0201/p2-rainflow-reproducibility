@@ -2,6 +2,8 @@
 
 Code and data for *Switching Schedule Selection for Rail Traction Inverters under Per-Device Rainflow Budgets* by Huy Hoang Le and Kim-Anh Nguyen. The experiments use a simulated three-level neutral-point-clamped inverter.
 
+This revision also supports *Supervisory switching control of rail traction inverters under device-level rainflow budgets*. The added check reruns the main catalogue and isolates the effect of counting cycles still open at the end of the duty.
+
 ## Schedule catalogues
 
 | Dataset | Contents |
@@ -18,7 +20,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-res-2026-11-27 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-2026-12-02 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -42,6 +44,18 @@ Keep this PowerShell session for the following commands. Results and the Numba c
 ```
 
 The verifier checks the file hashes and replays the 150,000 switching vectors in the main duty. The two archive checks recompute budget thresholds, verify the original backup test and check the FCH2Rail comparison. At the +2% braking-current demand, 9 of the 15 service-matched policies meet the budget. For the two FCH2Rail mappings, the corresponding counts are 0/15 and 0/10. The last command generates the two colour result figures as vector TikZ from the archived data.
+
+### Terminal-accounting comparison
+
+Run the following command from the same PowerShell session and directory.
+
+~~~powershell
+& $Python -I -B settled_only_audit.py . (Join-Path $run 'settled-only-audit.json') --workers 3
+~~~
+
+The check regenerates all 27 policies for the duty with 2% higher braking current and verifies the switching digests and per-device terminal charges against the archived catalogue. It keeps the same temperature and service limits, budget, tracking ranking and tie order. A settled-only check admits 15 matched policies representing five distinct switching sequences. Full terminal accounting admits nine policies representing three sequences. The settled-only check selects the temperature-constrained baseline, which has a terminal charge of about 6.925 against a budget of about 6.738. See [the archived comparison](P2_Reviewer_Reproducibility/settled-only-audit.json).
+
+The main-duty handoff checked by verify_package.py and the separate retimed-duty handoff are different experiments. For the latter, see [the three replacement cases](P2_Reviewer_Reproducibility/followup_20261126/), including the missing proposal and incorrect executed prefix. The [outside-catalogue proposal check](P2_Reviewer_Reproducibility/major_revision_results.json) uses the retimed duty.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
