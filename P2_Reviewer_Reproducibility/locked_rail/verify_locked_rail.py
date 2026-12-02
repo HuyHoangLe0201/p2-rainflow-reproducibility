@@ -93,10 +93,58 @@ def verify(archive, protocol_file, trial):
     print("Locked rail trial PASS:", row["pooled"]["decision"], dropout["status"])
 
 
+def enclose_witnesses(archive, protocol_file, trial, output):
+    from fractions import Fraction
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from run_locked_rail import initialize
+    import run_locked_rail
+
+    initialize(archive, protocol_file)
+    from rf_enclosure import decimal_bound, enclose
+
+    native, b, duration, _, _, protocol = run_locked_rail.context
+    _, _, _, profile, phases, tables, _, _, metadata = native.active
+    row = json.loads((trial / "locked_rail_result.json").read_bytes())
+    assert metadata["profile_sha256"] == row["profile_sha256"]
+    assert metadata["model_sha256"] == row["model_sha256"]
+    reports = {}
+    with np.load(trial / "witness_actions.npz", allow_pickle=False) as traces:
+        for key in traces.files:
+            actions = traces[key]
+            n, failure, _, _, _, snap, _, temperatures = b.verify_replay(
+                profile, phases, actions, *tables, record_rf=True)
+            assert n == len(profile) and not failure
+            assert duration.terminal_check(snap, *tables[:2])["pass_terminal"]
+            damage = b.FACTOR * duration.cooldown_damage(snap)
+            values, _ = enclose(temperatures)
+            del temperatures
+            assert all(lo <= Fraction(float(value)) <= hi
+                       for value, (lo, hi) in zip(damage, values))
+            lo = max(pair[0] for pair in values)
+            hi = max(pair[1] for pair in values)
+            budget = Fraction(protocol["budget_per_device"])
+            if max(damage) <= budget:
+                assert hi <= budget
+            else:
+                assert lo > budget
+            reports[key] = dict(actions_sha256=b.array_digest(actions),
+                                lower=decimal_bound(lo, upward=False),
+                                upper=decimal_bound(hi, upward=True),
+                                all_lower=[decimal_bound(value[0], upward=False) for value in values],
+                                all_upper=[decimal_bound(value[1], upward=True) for value in values])
+    output.write_text(json.dumps(reports, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print("Recorded-sample RF enclosures PASS:", ", ".join(reports))
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("protocol", type=Path)
     parser.add_argument("trial", type=Path)
+    parser.add_argument("--enclose", type=Path, help="Write the recorded-sample bounds to this JSON file")
     args = parser.parse_args()
-    verify(args.archive.resolve(), args.protocol.resolve(), args.trial.resolve())
+    archive, protocol, trial = args.archive.resolve(), args.protocol.resolve(), args.trial.resolve()
+    verify(archive, protocol, trial)
+    if args.enclose:
+        enclose_witnesses(archive, protocol, trial, args.enclose.resolve())

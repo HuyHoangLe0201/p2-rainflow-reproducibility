@@ -20,7 +20,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-fch2rail-native-2026-12-02 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-fch2rail-locked-2026-12-02 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -91,6 +91,20 @@ The source-time trials replay 0â€“194 s and a previously unused interval at 662â
 ~~~
 
 The standard-library verifier also checks the archived [194 s results](P2_Reviewer_Reproducibility/native194.json) and [held-out 220 s results](P2_Reviewer_Reproducibility/heldout220.json) without rerunning the full simulation. It reconstructs service matching and the original, pooled and rebased selections.
+
+### Locked FCH2Rail comparison and missing-update test
+
+The 248 s test uses source seconds 882 to 1130 from the DLR simulated trajectory. Its [locked protocol](P2_Reviewer_Reproducibility/locked_rail/rail_protocol.json) fixes the mapping scales from the 194 s development window, the numerical budget of 40 per device, the 27 three-block policies, the three Peng configurations and the service rules. The supervisor receives no updates at 60 and 120 s if an admissible initial schedule exists.
+
+From the same environment and working directory:
+
+~~~powershell
+$trial = Join-Path $run 'locked-rail'
+& $Python -I -B locked_rail/run_locked_rail.py . locked_rail/rail_protocol.json $trial --workers 4
+& $Python -I -B locked_rail/verify_locked_rail.py . locked_rail/rail_protocol.json $trial --enclose (Join-Path $run 'locked-rail-enclosure.json')
+~~~
+
+The first command generates the full catalogue and replays the retained schedule if there is one. The verifier reconstructs service matching, selector ranking and the budget decision from [the catalogue and manager events](P2_Reviewer_Reproducibility/locked_rail/locked_rail_result.json). It checks the [saved switching vectors](P2_Reviewer_Reproducibility/locked_rail/witness_actions.npz) against the archive hashes. Use `locked_rail` instead of `$trial` (and omit `--enclose`) to check the archived results without regenerating the schedules. The [RF enclosures](P2_Reviewer_Reproducibility/locked_rail/locked_rail_enclosure.json) bound the terminal counting operation on recorded numerical temperature samples.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
