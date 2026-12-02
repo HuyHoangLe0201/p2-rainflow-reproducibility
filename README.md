@@ -20,7 +20,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-2026-12-02 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-peng-2026-12-02 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -56,6 +56,19 @@ Run the following command from the same PowerShell session and directory.
 The check regenerates all 27 policies for the duty with 2% higher braking current and verifies the switching digests and per-device terminal charges against the archived catalogue. It keeps the same temperature and service limits, budget, tracking ranking and tie order. A settled-only check admits 15 matched policies representing five distinct switching sequences. Full terminal accounting admits nine policies representing three sequences. The settled-only check selects the temperature-constrained baseline, which has a terminal charge of about 6.925 against a budget of about 6.738. See [the archived comparison](P2_Reviewer_Reproducibility/settled-only-audit.json).
 
 The main-duty handoff checked by verify_package.py and the separate retimed-duty handoff are different experiments. For the latter, see [the three replacement cases](P2_Reviewer_Reproducibility/followup_20261126/), including the missing proposal and incorrect executed prefix. The [outside-catalogue proposal check](P2_Reviewer_Reproducibility/major_revision_results.json) uses the retimed duty.
+
+### Peng energy-balancing comparator
+
+Use the same PowerShell session and directory to regenerate the 38 runs.
+
+~~~powershell
+& $Python -I -B peng_ete_benchmark.py . (Join-Path $run 'peng-benchmark.json') --workers 3
+& $Python -I -B peng_ete_benchmark.py . (Join-Path $run 'peng-audit.json') --audit-from (Join-Path $run 'peng-benchmark.json')
+~~~
+
+This benchmark implements the loss-window estimator and normalised transistor energy penalty of [Peng et al.](https://doi.org/10.1049/pel2.12182) on the common P2 plant and current predictor. It preserves the common electrical guards and evaluates every completed sequence against the same 0.5% service tolerances and fixed rainflow budget. The published weight ratio is tested with a stated window and denominator offset for this plant. The experiment also varies these settings. The zero-energy-weight control must reproduce the archived action hash and per-device charges.
+
+The [full results](P2_Reviewer_Reproducibility/peng-benchmark.json) retain failures and unmatched runs. The [selected-sequence audit](P2_Reviewer_Reproducibility/peng-audit.json) regenerates the lowest-charge and lowest-error service-matched Peng sequences, checks their remaining-charge identities and validates terminal rainflow on all 30 devices with the independent batch counter.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
