@@ -1,0 +1,32 @@
+{
+  "thermal": {
+    "arithmetic": {
+      "lower": "3.2762784103",
+      "upper": "3.2776892378",
+      "state": "within"
+    },
+    "dc": {
+      "steps": 275000,
+      "bridge_exchange_J": -8626331.118865425,
+      "switching_loss_J": 11586.743477479577,
+      "reconstructed_energy_kWh": 4.7859690974377465,
+      "difference_from_digitised_percent": -1.198407672916435,
+      "difference_from_source_table_percent": -0.7060353228683369
+    }
+  },
+  "executed": {
+    "arithmetic": {
+      "lower": "3.2762784103",
+      "upper": "3.2776892378",
+      "state": "within"
+    },
+    "dc": {
+      "steps": 275000,
+      "bridge_exchange_J": -8626331.118865425,
+      "switching_loss_J": 11586.743477479577,
+      "reconstructed_energy_kWh": 4.7859690974377465,
+      "difference_from_digitised_percent": -1.198407672916435,
+      "difference_from_source_table_percent": -0.7060353228683369
+    }
+  }
+}

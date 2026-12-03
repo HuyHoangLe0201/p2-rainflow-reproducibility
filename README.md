@@ -20,7 +20,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-rail-measurement-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-madrid-dc-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -140,6 +140,21 @@ $metroRun = Join-Path $run 'metro'
 ~~~
 
 To verify the [archived result](P2_Reviewer_Reproducibility/metro_measurement/replay/result.json), use `metro_measurement/replay` as the third argument to the verifier. The optional enclosure check replays the saved witnesses. To regenerate the digitisation, save the [original Figure 7](https://mdpi-res.com/energies/energies-07-07305/article_deploy/html/images/energies-07-07305-g007.png) and [original Figure 8](https://mdpi-res.com/energies/energies-07-07305/article_deploy/html/images/energies-07-07305-g008.png) as `shanghai-fig7.png` and `shanghai-fig8.png` in a separate working directory. Copy `metro_protocol.json` there, then run `digitize_metro.py` with that directory as its argument in an environment with NumPy and Pillow. The images are checked against the source hashes.
+
+### Madrid braking with a common DC port
+
+The [frozen protocol](P2_Reviewer_Reproducibility/madrid_dc/madrid_protocol.json) uses the 50 s braking trace of [Cascetta et al., Figure 6 and Table 2](https://doi.org/10.1016/j.measurement.2021.109793). The [digitised samples](P2_Reviewer_Reproducibility/madrid_dc/madrid-fig6-trace.csv) retain the filtered voltage, cabinet current and averaged rheostat current. The test integrates power at the traction-inverter DC link in both the digitised field data and the model. It transfers the FCH2Rail development allowance to the simulated braking-only duty and withholds the two updates at 10 and 30 s if an initial schedule is available.
+
+Run in the same environment and working directory.
+
+~~~powershell
+$madrid = Resolve-Path madrid_dc
+$madridRun = Join-Path $run 'madrid'
+& $Python -I -B madrid_dc/run_madrid.py . $madrid $madridRun --workers 4
+& $Python -I -B madrid_dc/verify_madrid.py . $madrid $madridRun --enclosure (Join-Path $run 'madrid-enclosure.json')
+~~~
+
+Use `madrid_dc/replay` as the third argument to verify the [archived run](P2_Reviewer_Reproducibility/madrid_dc/replay/result.json). The optional enclosure repeats the DC-port calculation and bounds the terminal rainflow count on the numerical temperature samples. To regenerate the trace, download the [published Figure 6](https://ars.els-cdn.com/content/image/1-s2.0-S0263224121007454-gr6_lrg.jpg) as `madrid-fig6-large.jpg` in a separate directory and run `digitize_madrid.py <directory> 6` with NumPy and Pillow available. The script checks the image hash.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
