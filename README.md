@@ -11,6 +11,7 @@ This revision also supports *Supervisory switching control of rail traction inve
 | [Original catalogue](P2_Reviewer_Reproducibility/output/research/P2_MissionRF_BoundaryScan_20261120/results.json) | 27 candidate policies per synthetic duty, with tracking, temperature, work and per-device rainflow charge |
 | [Expanded catalogue](P2_Reviewer_Reproducibility/expanded_results.json) | All 64 candidates for the main duty, including the original 27 |
 | [30 s FCH2Rail mapping](P2_Reviewer_Reproducibility/P2_PublicRail_FCH2Rail_20261122/results.json) and [36 s mapping](P2_Reviewer_Reproducibility/followup_20261126/fch36/results.json) | Catalogue and results for each mapped demand |
+| [Measured-current catalogue expansion](P2_Reviewer_Reproducibility/joint_schedule/replay/result.json) | 86 candidates on the bench-derived duty, including all original and adaptive schedules |
 | [Recorded switch vectors](P2_Reviewer_Reproducibility/output/research/P2_MissionRF_BoundaryScan_20261120/brake_+200bp_actions.npz) | Stored vectors for the three selectors in the main duty. The replay scripts regenerate the switching schedules. |
 
 The catalogues distinguish policy combinations from unique switching sequences. See the [model, scripts and data layout](P2_Reviewer_Reproducibility/README.md) for the service rule, additional tests and archived results.
@@ -20,7 +21,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-madrid-dc-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-joint-schedule-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -222,6 +223,22 @@ $budget = Join-Path $pair.FullName 'budget-lock.json'
 ~~~
 
 Use `phase_current/replay` as the verifier argument for the [archived development and holdout](P2_Reviewer_Reproducibility/phase_current/replay). The lock ties the numerical allowance to the exact development result. The evaluator compares thermal, hard and fixed soft selection on a single holdout library at the 0.5% service setting.
+
+### Offline schedule generation on the measured phase-current replay
+
+The [protocol](P2_Reviewer_Reproducibility/joint_schedule/protocol.json) extends the library for Fig. 11(d) after the original replay was examined. It fixes the archived development budget (158.209823 after rounding), original thermal service reference, electrical limits and soft penalty. It varies two controller balancing weights offline and uses current error, signed traction work and terminal rainflow together to refine the search. Every new candidate enters the same library for all three selectors.
+
+Of 86 schedules, 41 distinct sequences match the original service rule and three meet the budget. The hard gate changes the thermal choice. The soft selector also stays within budget and chooses a different sequence. The 0.5% current rule without the 0.05 A increment leaves 0 of 28 matches within budget. Re-anchoring service to the best tracker in the expanded library with the increment leaves 0 of 16 matches within budget. These are comparisons on the same bench-derived replay.
+
+From `P2_Reviewer_Reproducibility`, use the pinned environment and a fresh output path. The generator uses the archived development, budget and measured-phase replay inputs.
+
+~~~powershell
+$joint = Join-Path $run 'joint-schedule'
+& $Python -I -B joint_schedule/run_joint.py . $joint --workers 4
+& $Python -I -B joint_schedule/verify_joint.py phase_current/replay/holdout/result.json $joint
+~~~
+
+Use `joint_schedule/replay` as the verifier's second argument to check the [archived catalogue and switching witnesses](P2_Reviewer_Reproducibility/joint_schedule/replay). The verifier checks the common selection and both tolerance diagnostics. The runner replays every selected sequence and calculates arithmetic charge bounds on simulated temperature samples.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 

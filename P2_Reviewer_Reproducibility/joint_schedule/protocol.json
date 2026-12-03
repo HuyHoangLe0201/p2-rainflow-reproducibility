@@ -1,0 +1,12 @@
+{
+  "baseline_result_sha256": "7dae888eed7ed433e50eef21d2343e87290de38786b1511ee7e99f5628c48113",
+  "budget_lock_sha256": "29a7c5a644a74059abd232c9fdfed23f4f5ccec53ac451173c1263985c142561",
+  "source_repo_commit": "6bbfdef09b4414d9caac12708caaacf168dee786",
+  "reference": "Use the phase-current evaluation profile and the archived (0,5,5) service reference. Do not recalculate the reference or budget from new candidates. Preserve the signed traction-work condition, RMS convention with 0.05 A increment, terminal/rest checks and penalty weight. Report a sensitivity result with no RMS increment.",
+  "method": "Expand the offline candidate library using continuous balance weights for two remaining 10 s blocks and fixed zero weights in the shared first block. Use replay violations in current RMS, signed traction work, and maximum terminal rainflow jointly to choose refinement centres. The inner switching planner still uses the same electrical, balance, and thermal rules. Recheck every complete sequence using the common replay and service rules. The measured duty has already been examined; this is an adaptive library-generation result on that duty.",
+  "grid_balance": [0, 0.08, 0.435, 0.79, 1.145, 1.5],
+  "refinement_radii": [0.1775, 0.08875],
+  "neighbours": [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,1],[-1,1],[1,-1]],
+  "refinement_centres": "Use the best current-tracking candidate within budget and traction-work limits and the best lower-charge candidate within current and work limits, ranked by maximum then total positive normalized violation. Consider the first two distinct centres per pass. Move the search target inside the primary service window to the zero-offset 0.5% RMS limit once a primary feasible schedule exists. The acceptance limits do not change.",
+  "comparison": "Compare original and generated candidates as a single union. Preserve all screened candidates, and deduplicate action hashes when counting. Use exact recorded floating-point comparisons and independently enclose terminal RF values on the chosen model temperature samples."
+}
