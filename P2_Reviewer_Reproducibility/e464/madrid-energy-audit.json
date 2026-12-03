@@ -1,0 +1,15 @@
+{
+  "trace_sha256": "912f4539e43fd3ae013ef4c378f4cb9ba413a124d267cd611c545331214ce878",
+  "source_doi": "10.1016/j.measurement.2021.109793",
+  "table_braking_kWh": 3.17,
+  "table_dissipation_kWh": 2.53,
+  "table_balance_remainder_kWh": 0.6400000000000001,
+  "plot_cabinet_export_kWh": 2.3131825174346696,
+  "plot_rheostat_kWh": 1.2665674996582095,
+  "plot_braking_kWh": 3.579750017092879,
+  "plot_braking_0p4s_kWh": 3.5804820752996958,
+  "plot_braking_double_rheostat_kWh": 4.846317516751089,
+  "scale_for_dissipation": 1.997524806757425,
+  "scale_for_total_braking": 0.6764878167145039,
+  "verdict": "One rheostat scale cannot match both published integrals with the digitised cabinet trace fixed."
+}

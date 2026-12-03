@@ -170,6 +170,24 @@ $madridHoldoutRun = Join-Path $run 'madrid-holdout'
 
 Use `madrid_holdout/replay` as the verifier argument to audit the [archived scores and actions](P2_Reviewer_Reproducibility/madrid_holdout/replay). The verifier checks the 36 rows, the service and budget decisions, the distinct accepted action sequence, and the dropout log. To regenerate the digitisation, save the [original Fig. 7 image](https://ars.els-cdn.com/content/image/1-s2.0-S0263224121007454-gr7_lrg.jpg) as `madrid-fig7-large.jpg` in a separate directory and run `madrid_dc/digitize_madrid.py <directory> 7` with NumPy and Pillow. The runner checks the frozen resulting trace hash.
 
+### Madrid energy audit and E464 braking replay
+
+The [Madrid audit](P2_Reviewer_Reproducibility/e464/madrid-energy-audit.json) decomposes the Fig. 7 digitised energy into the cabinet and rheostat contributions. It checks a coarser integration grid and whether a single multiplicative correction of the rheostat current can recover both table integrals. The old replay is kept for evidence about backup replacement with the declared load surrogate.
+
+The [E464 protocol](P2_Reviewer_Reproducibility/e464/protocol.json) uses the Susa–Torino event in [Delle Femine et al., Fig. 4(a)](https://doi.org/10.18280/i2m.230501). The [digitised data](P2_Reviewer_Reproducibility/e464/e464-fig4-trace.csv) derive from that source (CC BY 4.0). The script compares the plotted braking power with the balance of the separately digitised pantograph and resistor powers. The source derives the plotted braking trace from the power components. The comparison checks extraction and electrical balance. The current request uses the declared generic inverter benchmark. The rainflow allowance comes from the earlier FCH2Rail outbound development replay.
+
+Run from `P2_Reviewer_Reproducibility` with the pinned Python environment.
+
+~~~powershell
+$e464Run = Join-Path $run 'e464'
+& $Python -I -B e464/audit_madrid.py madrid_holdout/madrid-fig7-trace.csv (Join-Path $run 'madrid-energy-audit.json')
+& $Python -I -B e464/run_e464.py . $e464Run --workers 4
+& $Python -I -B e464/verify_e464.py $e464Run
+& $Python -B e464/check_e464_dc.py . $e464Run (Join-Path $run 'e464-dc-audit.json')
+~~~
+
+Use `e464/replay` as the verifier argument to audit the [saved results and switching actions](P2_Reviewer_Reproducibility/e464/replay). To regenerate the digitised trace, download the [original Fig. 4 image](https://iieta.org/sites/default/files/medias/2024-10/4_39.png) and run `e464/digitize_e464.py <figure> <output CSV>` with NumPy and Pillow. The protocol records the source image and digitised CSV hashes.
+
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
 ## Supporting checks

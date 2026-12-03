@@ -1,0 +1,26 @@
+{
+  "thermal": {
+    "model_dc_kWh": 9.882964375084226,
+    "actions_sha256": "a4244365b431dc3380e1d124672c3f9436ff9853cd766f3042214d8692815a00",
+    "relative_to_tapered": -0.014178395314003112,
+    "relative_to_red_trace": -0.012987098377179707
+  },
+  "minimum": {
+    "model_dc_kWh": 9.838461959880231,
+    "actions_sha256": "f45a1f78e5a921e5021187a9719cc1ff7b3f3fdaa7e2f837f5719a2a3fbc1e39",
+    "relative_to_tapered": -0.018617492805784952,
+    "relative_to_red_trace": -0.017431560209952845
+  },
+  "soft": {
+    "model_dc_kWh": 9.838461959880231,
+    "actions_sha256": "f45a1f78e5a921e5021187a9719cc1ff7b3f3fdaa7e2f837f5719a2a3fbc1e39",
+    "relative_to_tapered": -0.018617492805784952,
+    "relative_to_red_trace": -0.017431560209952845
+  },
+  "hard": {
+    "model_dc_kWh": 9.882964375084226,
+    "actions_sha256": "a4244365b431dc3380e1d124672c3f9436ff9853cd766f3042214d8692815a00",
+    "relative_to_tapered": -0.014178395314003112,
+    "relative_to_red_trace": -0.012987098377179707
+  }
+}
