@@ -1,0 +1,11 @@
+{
+  "status": "blocked_at_initialisation",
+  "reason": "No initial certified backup",
+  "executed_steps": 0,
+  "attempted_policy": [
+    0,
+    5,
+    5
+  ],
+  "actions_sha256": "d285f0fd72f483d7aac3fc257b9da9338b6d2b3d9d56cf97083e0b98355a1fdb"
+}

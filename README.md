@@ -188,6 +188,21 @@ $e464Run = Join-Path $run 'e464'
 
 Use `e464/replay` as the verifier argument to audit the [saved results and switching actions](P2_Reviewer_Reproducibility/e464/replay). To regenerate the digitised trace, download the [original Fig. 4 image](https://iieta.org/sites/default/files/medias/2024-10/4_39.png) and run `e464/digitize_e464.py <figure> <output CSV>` with NumPy and Pillow. The protocol records the source image and digitised CSV hashes.
 
+### EMU motor-current envelope with an independent budget
+
+The [protocol](P2_Reviewer_Reproducibility/motor_current/protocol.json) uses a 118 s window of normal deceleration from [Yu et al., Fig. 3(e)](https://doi.org/10.1093/tse/tdaf020). The [digitisation](P2_Reviewer_Reproducibility/motor_current/yu-fig3e-current.csv) uses the green motor-current channel as input and reserves the red channel for an amplitude check at distinguishable active points. The figure is from Yu et al. under CC BY 4.0. Field measurements are slow current magnitudes. The model's phase waveform, amplitude convention, frequency and regeneration mode are declared benchmark settings. The [budget](P2_Reviewer_Reproducibility/motor_current/budget-lock.json) is the midpoint between the minimum and thermal-optimal charges in the separate E464 development record. The thermal, hard and soft selectors score the same 36 schedules with the 0.5% service rule.
+
+Run from `P2_Reviewer_Reproducibility` using the pinned environment.
+
+~~~powershell
+$motorRun = Join-Path $run 'motor-current'
+& $Python -I -B motor_current/run_motor_current.py . $motorRun --workers 4
+& $Python -I -B motor_current/verify_motor_current.py e464/replay/result.json $motorRun
+& $Python -I -B motor_current/check_initialisation.py . $motorRun (Join-Path $run 'motor-admission.json')
+~~~
+
+Use `motor_current/replay` as the final verifier argument to audit the [archived results](P2_Reviewer_Reproducibility/motor_current/replay). For digitisation, download the [CC BY author article PDF](https://tse.csu.edu.cn/cn/issue/p_20251218000295/p_20251218000314/files/881F5814A563BC4DAB7CE8810D9936AE.pdf). Extract the unique embedded 1208 by 735 raster on page 4 as JPEG (image xref 96 in the archived publisher PDF). Run `motor_current/digitize_yu.py <JPEG> <output CSV>` in an environment with Pillow and NumPy. The protocol preserves both source-image and CSV hashes. Missing red pixels are recorded as NaN and excluded from the paired amplitude check.
+
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
 ## Supporting checks
