@@ -21,7 +21,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-dynamic-bench-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-warsaw-thermal-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -270,6 +270,27 @@ $result = Join-Path $run 'dynamic-bench'
 ~~~
 
 Use `dynamic_bench/replay` as the result-directory argument to audit the [archived results and action sequences](P2_Reviewer_Reproducibility/dynamic_bench/replay) directly. The power check reconstructs signed motor-port electrical energy from the simulated switching actions after the conduction drops. It is a diagnostic on the chosen schedules. The electrical comparisons concern the motor and source powers. Junction-temperature histories and a physical life allocation require separate validation.
+
+### Warsaw bench case-temperature replay
+
+The [source archive](https://zenodo.org/records/20395811) by Peroutka et al. reports a full-SiC two-level converter driven through a Warsaw metro mission profile. The converter electrical trace, second bench acquisition and six module thermocouple locations are joined using the authors' export convention and a clock offset estimated on the development speed traces. The [protocol](P2_Reviewer_Reproducibility/warsaw_thermal/warsaw_protocol.json) and [frozen calibration and budgets](P2_Reviewer_Reproducibility/warsaw_thermal/budget-lock.json) precede the holdout comparison.
+
+The budget is computed from each module's measured case-temperature cycles in source seconds 364–488. Source seconds 488–621 are used for the holdout comparison. The predicted case temperatures agree with the recorded holdout histories to within 1.13 K root-mean-square error for every module. All 25 candidate schedules meet the declared peak case-temperature ceiling. At the 0.5% ripple and signed-work criterion, the single matched schedule exceeds the case-temperature budget. The gate refuses initialisation and emits no control command. No initial certified backup is available for the missing-update test.
+
+This is a separate carrier-averaged case-temperature model for the source two-level SiC hardware. Signed shaft work is common to the candidates by construction. The relative ripple comes from the exact piecewise-linear ripple under equal averaged voltage, with common inductance and carrier-frequency scales. The measurements and empirical allowance concern module cases. They do not constitute a junction fatigue allocation.
+
+Download `Mission profile RAW data.zip` from the [record](https://zenodo.org/records/20395811) (CC BY 4.0). Use the pinned environment from `P2_Reviewer_Reproducibility` and install the additional spreadsheet reader. Replace the ZIP placeholder with the downloaded path.
+
+~~~powershell
+& $Python -I -m pip --isolated install --only-binary=:all: openpyxl==3.1.5 et-xmlfile==2.0.0
+& $Python -I -m pip check
+$zip = (Resolve-Path '<path-to-Mission-profile-RAW-data.zip>').Path
+$warsaw = Join-Path $run 'warsaw-holdout'
+& $Python -I -B warsaw_thermal/warsaw.py . $zip warsaw_thermal/budget-lock.json --output $warsaw
+& $Python -B warsaw_thermal/verify_warsaw.py $zip warsaw_thermal/budget-lock.json $warsaw
+~~~
+
+To recalculate the development-only fit and budget, run the first Python script without `--output` and with a new JSON path in place of the archived lock. The archived reference lock uses CPython 3.12.6, NumPy 2.2.4, SciPy 1.15.2 and openpyxl 3.1.5. The holdout is replayed with the pinned CPython 3.10.19 environment and the archived lock. The verifier independently recounts rainflow for the observed reference and held-out temperature histories.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 

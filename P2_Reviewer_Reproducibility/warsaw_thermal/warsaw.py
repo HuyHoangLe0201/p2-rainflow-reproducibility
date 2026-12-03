@@ -35,9 +35,11 @@ def read_input(path,spec):
         csv = z.read("Mission profile/fr06final.csv").decode("utf-8-sig")
         book = load_workbook(BytesIO(z.read("Mission profile/fr06final_temperature.xlsx")),read_only=True,data_only=True)
         data = list(book.active.values)
-        rawfig = {}
-        for name in ("speed_torq","DCvDCi","DCvASMi"):
-            rawfig[name] = loadmat(BytesIO(z.read(f"Mission profile/{name}.fig")),simplify_cells=True)["hgS_070000"]
+        rawfig = loadmat(BytesIO(z.read("Mission profile/speed_torq.fig")),simplify_cells=True)["hgS_070000"]
+        hallbook = load_workbook(BytesIO(z.read("Mission profile/Mereni_hala_final.xlsx")),
+                                 read_only=True,data_only=True)
+        hall = np.array([(row[0],row[1],row[9]) for row in hallbook.active.iter_rows(
+            min_row=6,max_row=30631,min_col=4,max_col=13,values_only=True)],dtype=float)
 
     header = csv.splitlines()[0].split(";")
     def col(name):
@@ -75,7 +77,7 @@ def read_input(path,spec):
     active = is_moving | (np.abs(torque)>spec["active_torque_Nm"])
     shaft = torque*speed*np.pi/30
     return dict(temp=module,coolant=coolant,bus=bus,voltage=voltage,current=current,speed=speed,active=active,
-                shaft=shaft,bounds=boundaries,departures=departures,figures=rawfig)
+                shaft=shaft,bounds=boundaries,departures=departures,speed_figure=rawfig,hall=hall)
 
 
 def score(trace,spec,rainflow):
@@ -156,22 +158,21 @@ def chart_lines(node):
 def compare_electrical(data,spec):
     wtime=np.arange(len(data["speed"]))
     ref=np.abs(data["speed"])
-    s=next(row for row in chart_lines(data["figures"]["speed_torq"]) if row.get("DisplayName")=="speed[rpm]")
+    s=next(row for row in chart_lines(data["speed_figure"]) if row.get("DisplayName")=="speed[rpm]")
     x,y=map(np.asarray,(s["XData"],s["YData"]))
+    hall=data["hall"]
+    assert len(hall)==len(x) and np.all(np.isfinite(hall))
+    np.testing.assert_allclose(hall[:,2],y,rtol=1e-11,atol=1e-9)
     train=(wtime>=30)&(wtime<=data["bounds"][0]-30)
     shifts=np.arange(-30,30.01,.1)
     delta=min(shifts,key=lambda offset:np.mean((np.interp(wtime[train]+offset,x,np.abs(y))-ref[train])**2))
     evaluation=(wtime>=data["bounds"][1])&(wtime+delta<=x[-1])&(wtime+delta>=x[0])
     spd=np.interp(wtime[evaluation]+delta,x,np.abs(y))
-    channels={}
     voltage=data["bus"][evaluation]
-    for key in ("DCvDCi","DCvASMi"):
-        matches=[row for row in chart_lines(data["figures"][key]) if
-                 len(np.asarray(row["YData"]).shape)==1 and np.max(row["YData"])>1200]
-        if matches:
-            time,values=map(np.asarray,(matches[0]["XData"],matches[0]["YData"]))
-            u=np.interp(wtime[evaluation]+delta,time,values)
-            channels[key]=float(np.sqrt(np.mean((u-voltage)**2)))
+    channels={}
+    for index,key in enumerate(("PS51-20U1:XU04","PS51-20U1:XU24")):
+        u=np.interp(wtime[evaluation]+delta,x,hall[:,index])
+        channels[key]=float(np.sqrt(np.mean((u-voltage)**2)))
     speed_rms=float(np.sqrt(np.mean((spd-ref[evaluation])**2)))
     check=spec["electrical_check"]
     return dict(clock_offset_s=float(delta),compared_samples=int(np.count_nonzero(evaluation)),
@@ -220,8 +221,8 @@ def pwm_metrics(data):
         return square,factor
 
     q0,_=ripple(centered)
-    q1,lighting=ripple(clamped)
-    return q0,q1,lighting
+    q1,switching_fraction=ripple(clamped)
+    return q0,q1,switching_fraction
 
 
 def fit_lock(raw,output,spec,rf):
