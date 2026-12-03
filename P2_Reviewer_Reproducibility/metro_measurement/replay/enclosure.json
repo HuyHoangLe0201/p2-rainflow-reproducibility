@@ -1,0 +1,14 @@
+{
+  "thermal": {
+    "lower": "0.8761240363",
+    "upper": "0.8767057595",
+    "status": "within",
+    "steps": 250000
+  },
+  "executed": {
+    "lower": "0.8761240363",
+    "upper": "0.8767057595",
+    "status": "within",
+    "steps": 250000
+  }
+}

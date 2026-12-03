@@ -20,7 +20,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-fch2rail-transfer-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-rail-measurement-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -123,6 +123,23 @@ $test = Join-Path $run 'rail-holdout'
 ~~~
 
 The holdout runner checks the development result hash before using its [frozen budget](P2_Reviewer_Reproducibility/rail_transfer/development/budget_lock.json). To verify the archived runs, set `$dev` to `rail_transfer/development` and `$test` to `rail_transfer/holdout` and run only the verifier. The optional enclosure check replays the thermal witness and regenerates the lowest-charge matched sequence if needed. The archived bounds cover the terminal count on the recorded numerical temperatures. The data map and the budget are benchmark assumptions.
+
+### Shanghai metro measurement check and independent duty
+
+The published test-car traces come from [Gong et al., Figures 7 and 8](https://doi.org/10.3390/en7117305). The [digitised table](P2_Reviewer_Reproducibility/metro_measurement/metro_trace.csv) is derived from the published plots. It records the voltage and current that were compared with the power reconstructed from speed. The chopper channel records the upper pulse envelope. The [measurement comparison](P2_Reviewer_Reproducibility/metro_measurement/metro_measurement_check.json) keeps the DC input energy and the reconstructed wheel energy separate.
+
+The [frozen protocol](P2_Reviewer_Reproducibility/metro_measurement/metro_protocol.json) transfers the FCH2Rail outbound budget to the speed-based duty, preserving the 45 s source clock and adding 5 s of terminal rest. The preset service check and library apply to the replayed candidates. Both updates are omitted at the fixed decision boundaries if an initial backup is available.
+
+Run in the environment and directory described above.
+
+~~~powershell
+$metro = Resolve-Path metro_measurement
+$metroRun = Join-Path $run 'metro'
+& $Python -I -B metro_measurement/run_metro.py . $metro $metroRun --workers 4
+& $Python -I -B metro_measurement/verify_metro.py . $metro $metroRun --enclosure (Join-Path $run 'metro-enclosure.json')
+~~~
+
+To verify the [archived result](P2_Reviewer_Reproducibility/metro_measurement/replay/result.json), use `metro_measurement/replay` as the third argument to the verifier. The optional enclosure check replays the saved witnesses. To regenerate the digitisation, save the [original Figure 7](https://mdpi-res.com/energies/energies-07-07305/article_deploy/html/images/energies-07-07305-g007.png) and [original Figure 8](https://mdpi-res.com/energies/energies-07-07305/article_deploy/html/images/energies-07-07305-g008.png) as `shanghai-fig7.png` and `shanghai-fig8.png` in a separate working directory. Copy `metro_protocol.json` there, then run `digitize_metro.py` with that directory as its argument in an environment with NumPy and Pillow. The images are checked against the source hashes.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 

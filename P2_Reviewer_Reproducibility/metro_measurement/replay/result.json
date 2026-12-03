@@ -1,0 +1,2905 @@
+{
+  "protocol_sha256": "3b3479335c649c5639e11cd1c9803b2afb7ce6ed2846e7c9286b6e6c04b5df1b",
+  "trace_sha256": "7f853fcf7ede5d56a04ef906ec9fbae98c95e0d3640f0b0f8291bd4a5fcc778b",
+  "dt_s": 0.0002,
+  "steps": 250000,
+  "duration_s": 50.0,
+  "profile_sha256": "b2d4d876adc212de4354a1201e02c42f21abb1688ff5f0f97813ae0e6a2c0c4c",
+  "model_sha256": "2b9a0ae335910311567765ff5d1737643203e79f22201aa6fcc3659a75155afb",
+  "developed_budget": {
+    "protocol_sha256": "164775f3d45faa5352c7055bb373ad193c80f72ee4e3d3d6edcb1ab9f7498e61",
+    "budget": 4.018221482789021,
+    "D_min": 4.015026268455213,
+    "D_thermal": 4.021416697122828,
+    "development_sha256": "d67853f7c44cc44106cbf998a0baed77a3b8115311ba442a6bb175c000dd4f6f"
+  },
+  "boundaries_s": [
+    10,
+    30
+  ],
+  "peak_current_A": {
+    "traction": 253.74458722483442,
+    "regeneration": 362.28579140062027,
+    "idle": 0.0
+  },
+  "phase_steps": {
+    "traction": 100000,
+    "regeneration": 75000,
+    "idle": 75000
+  },
+  "attempted": 21,
+  "screened": 21,
+  "parameters": {
+    "budget": 4.018221482789021,
+    "penalty_weight": 1.0,
+    "soft_MSE_reference_A2": 958.01509303036,
+    "soft_RF_reference": 6.908540936915
+  },
+  "fixed_reference": [
+    "original",
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "original": {
+    "matched": 4,
+    "within_budget": 4,
+    "distinct_matched": 4,
+    "distinct_within": 4,
+    "minimum_matched_RF": 0.876427803188567,
+    "minimum_completed_RF": 0.8743870314552294,
+    "decision": "retain",
+    "thermal": {
+      "name": [
+        "original",
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "policy": [
+        2,
+        0,
+        0
+      ],
+      "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+      "rms_A": 28.343215496878376,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.826024227919206,
+          "work_J": 2201304.0916015925,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.93415483664809,
+          "work_J": -1792890.9145093053,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.8161685530440749,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.81544285467749,
+      "nominal_peak_C": 60.42261355455918,
+      "neutral_point_peak_V": 20.384193910128758,
+      "max_window_edges": 28,
+      "peak_current_A": 448.89732251496025,
+      "peak_error_A": 107.97750952731153,
+      "RF_per_device": [
+        0.15950550262904772,
+        0.5346841363363426,
+        0.5130180162135151,
+        0.15455983146226654,
+        0.875594265884244,
+        0.07444025086547601,
+        0.07012805328299712,
+        0.8570600307315585,
+        0.6396006664408944,
+        0.604090705483337,
+        0.15673727032875576,
+        0.513222359758919,
+        0.5146789873901092,
+        0.16640421945975853,
+        0.8608904452659085,
+        0.0760436343732607,
+        0.06304152627383838,
+        0.8302947552605282,
+        0.6319534148493247,
+        0.6487639884440506,
+        0.16220579166418236,
+        0.5178593118375419,
+        0.521831400558216,
+        0.1688873029383422,
+        0.876427803188567,
+        0.07674494746747298,
+        0.07018494792326684,
+        0.8523389027053749,
+        0.6313894004098966,
+        0.6667754589522545
+      ],
+      "RF_max": 0.876427803188567,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "RF_over_budget": 0.21811336357204586,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -4.861288011882392,
+        "initial_peak_bound_C": 40.25226139108409,
+        "max_current_A": 6.974645085933406e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    "soft": {
+      "name": [
+        "original",
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "policy": [
+        2,
+        0,
+        0
+      ],
+      "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+      "rms_A": 28.343215496878376,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.826024227919206,
+          "work_J": 2201304.0916015925,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.93415483664809,
+          "work_J": -1792890.9145093053,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.8161685530440749,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.81544285467749,
+      "nominal_peak_C": 60.42261355455918,
+      "neutral_point_peak_V": 20.384193910128758,
+      "max_window_edges": 28,
+      "peak_current_A": 448.89732251496025,
+      "peak_error_A": 107.97750952731153,
+      "RF_per_device": [
+        0.15950550262904772,
+        0.5346841363363426,
+        0.5130180162135151,
+        0.15455983146226654,
+        0.875594265884244,
+        0.07444025086547601,
+        0.07012805328299712,
+        0.8570600307315585,
+        0.6396006664408944,
+        0.604090705483337,
+        0.15673727032875576,
+        0.513222359758919,
+        0.5146789873901092,
+        0.16640421945975853,
+        0.8608904452659085,
+        0.0760436343732607,
+        0.06304152627383838,
+        0.8302947552605282,
+        0.6319534148493247,
+        0.6487639884440506,
+        0.16220579166418236,
+        0.5178593118375419,
+        0.521831400558216,
+        0.1688873029383422,
+        0.876427803188567,
+        0.07674494746747298,
+        0.07018494792326684,
+        0.8523389027053749,
+        0.6313894004098966,
+        0.6667754589522545
+      ],
+      "RF_max": 0.876427803188567,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "RF_over_budget": 0.21811336357204586,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -4.861288011882392,
+        "initial_peak_bound_C": 40.25226139108409,
+        "max_current_A": 6.974645085933406e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    "hard": {
+      "name": [
+        "original",
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "policy": [
+        2,
+        0,
+        0
+      ],
+      "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+      "rms_A": 28.343215496878376,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.826024227919206,
+          "work_J": 2201304.0916015925,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.93415483664809,
+          "work_J": -1792890.9145093053,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.8161685530440749,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.81544285467749,
+      "nominal_peak_C": 60.42261355455918,
+      "neutral_point_peak_V": 20.384193910128758,
+      "max_window_edges": 28,
+      "peak_current_A": 448.89732251496025,
+      "peak_error_A": 107.97750952731153,
+      "RF_per_device": [
+        0.15950550262904772,
+        0.5346841363363426,
+        0.5130180162135151,
+        0.15455983146226654,
+        0.875594265884244,
+        0.07444025086547601,
+        0.07012805328299712,
+        0.8570600307315585,
+        0.6396006664408944,
+        0.604090705483337,
+        0.15673727032875576,
+        0.513222359758919,
+        0.5146789873901092,
+        0.16640421945975853,
+        0.8608904452659085,
+        0.0760436343732607,
+        0.06304152627383838,
+        0.8302947552605282,
+        0.6319534148493247,
+        0.6487639884440506,
+        0.16220579166418236,
+        0.5178593118375419,
+        0.521831400558216,
+        0.1688873029383422,
+        0.876427803188567,
+        0.07674494746747298,
+        0.07018494792326684,
+        0.8523389027053749,
+        0.6313894004098966,
+        0.6667754589522545
+      ],
+      "RF_max": 0.876427803188567,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "RF_over_budget": 0.21811336357204586,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -4.861288011882392,
+        "initial_peak_bound_C": 40.25226139108409,
+        "max_current_A": 6.974645085933406e-47,
+        "decay_a": 0.9957081611085538
+      }
+    }
+  },
+  "pooled": {
+    "matched": 4,
+    "within_budget": 4,
+    "distinct_matched": 4,
+    "distinct_within": 4,
+    "minimum_matched_RF": 0.876427803188567,
+    "minimum_completed_RF": 0.1532100655449111,
+    "decision": "retain",
+    "thermal": {
+      "name": [
+        "original",
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "policy": [
+        2,
+        0,
+        0
+      ],
+      "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+      "rms_A": 28.343215496878376,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.826024227919206,
+          "work_J": 2201304.0916015925,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.93415483664809,
+          "work_J": -1792890.9145093053,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.8161685530440749,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.81544285467749,
+      "nominal_peak_C": 60.42261355455918,
+      "neutral_point_peak_V": 20.384193910128758,
+      "max_window_edges": 28,
+      "peak_current_A": 448.89732251496025,
+      "peak_error_A": 107.97750952731153,
+      "RF_per_device": [
+        0.15950550262904772,
+        0.5346841363363426,
+        0.5130180162135151,
+        0.15455983146226654,
+        0.875594265884244,
+        0.07444025086547601,
+        0.07012805328299712,
+        0.8570600307315585,
+        0.6396006664408944,
+        0.604090705483337,
+        0.15673727032875576,
+        0.513222359758919,
+        0.5146789873901092,
+        0.16640421945975853,
+        0.8608904452659085,
+        0.0760436343732607,
+        0.06304152627383838,
+        0.8302947552605282,
+        0.6319534148493247,
+        0.6487639884440506,
+        0.16220579166418236,
+        0.5178593118375419,
+        0.521831400558216,
+        0.1688873029383422,
+        0.876427803188567,
+        0.07674494746747298,
+        0.07018494792326684,
+        0.8523389027053749,
+        0.6313894004098966,
+        0.6667754589522545
+      ],
+      "RF_max": 0.876427803188567,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "RF_over_budget": 0.21811336357204586,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -4.861288011882392,
+        "initial_peak_bound_C": 40.25226139108409,
+        "max_current_A": 6.974645085933406e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    "soft": {
+      "name": [
+        "original",
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "policy": [
+        2,
+        0,
+        0
+      ],
+      "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+      "rms_A": 28.343215496878376,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.826024227919206,
+          "work_J": 2201304.0916015925,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.93415483664809,
+          "work_J": -1792890.9145093053,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.8161685530440749,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.81544285467749,
+      "nominal_peak_C": 60.42261355455918,
+      "neutral_point_peak_V": 20.384193910128758,
+      "max_window_edges": 28,
+      "peak_current_A": 448.89732251496025,
+      "peak_error_A": 107.97750952731153,
+      "RF_per_device": [
+        0.15950550262904772,
+        0.5346841363363426,
+        0.5130180162135151,
+        0.15455983146226654,
+        0.875594265884244,
+        0.07444025086547601,
+        0.07012805328299712,
+        0.8570600307315585,
+        0.6396006664408944,
+        0.604090705483337,
+        0.15673727032875576,
+        0.513222359758919,
+        0.5146789873901092,
+        0.16640421945975853,
+        0.8608904452659085,
+        0.0760436343732607,
+        0.06304152627383838,
+        0.8302947552605282,
+        0.6319534148493247,
+        0.6487639884440506,
+        0.16220579166418236,
+        0.5178593118375419,
+        0.521831400558216,
+        0.1688873029383422,
+        0.876427803188567,
+        0.07674494746747298,
+        0.07018494792326684,
+        0.8523389027053749,
+        0.6313894004098966,
+        0.6667754589522545
+      ],
+      "RF_max": 0.876427803188567,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "RF_over_budget": 0.21811336357204586,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -4.861288011882392,
+        "initial_peak_bound_C": 40.25226139108409,
+        "max_current_A": 6.974645085933406e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    "hard": {
+      "name": [
+        "original",
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "policy": [
+        2,
+        0,
+        0
+      ],
+      "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+      "rms_A": 28.343215496878376,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.826024227919206,
+          "work_J": 2201304.0916015925,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.93415483664809,
+          "work_J": -1792890.9145093053,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.8161685530440749,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.81544285467749,
+      "nominal_peak_C": 60.42261355455918,
+      "neutral_point_peak_V": 20.384193910128758,
+      "max_window_edges": 28,
+      "peak_current_A": 448.89732251496025,
+      "peak_error_A": 107.97750952731153,
+      "RF_per_device": [
+        0.15950550262904772,
+        0.5346841363363426,
+        0.5130180162135151,
+        0.15455983146226654,
+        0.875594265884244,
+        0.07444025086547601,
+        0.07012805328299712,
+        0.8570600307315585,
+        0.6396006664408944,
+        0.604090705483337,
+        0.15673727032875576,
+        0.513222359758919,
+        0.5146789873901092,
+        0.16640421945975853,
+        0.8608904452659085,
+        0.0760436343732607,
+        0.06304152627383838,
+        0.8302947552605282,
+        0.6319534148493247,
+        0.6487639884440506,
+        0.16220579166418236,
+        0.5178593118375419,
+        0.521831400558216,
+        0.1688873029383422,
+        0.876427803188567,
+        0.07674494746747298,
+        0.07018494792326684,
+        0.8523389027053749,
+        0.6313894004098966,
+        0.6667754589522545
+      ],
+      "RF_max": 0.876427803188567,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "RF_over_budget": 0.21811336357204586,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -4.861288011882392,
+        "initial_peak_bound_C": 40.25226139108409,
+        "max_current_A": 6.974645085933406e-47,
+        "decay_a": 0.9957081611085538
+      }
+    }
+  },
+  "thermal_replay": {
+    "steps": 250000,
+    "RF_per_device": [
+      0.15950550262904772,
+      0.5346841363363426,
+      0.5130180162135151,
+      0.15455983146226654,
+      0.875594265884244,
+      0.07444025086547601,
+      0.07012805328299712,
+      0.8570600307315585,
+      0.6396006664408944,
+      0.604090705483337,
+      0.15673727032875576,
+      0.513222359758919,
+      0.5146789873901092,
+      0.16640421945975853,
+      0.8608904452659085,
+      0.0760436343732607,
+      0.06304152627383838,
+      0.8302947552605282,
+      0.6319534148493247,
+      0.6487639884440506,
+      0.16220579166418236,
+      0.5178593118375419,
+      0.521831400558216,
+      0.1688873029383422,
+      0.876427803188567,
+      0.07674494746747298,
+      0.07018494792326684,
+      0.8523389027053749,
+      0.6313894004098966,
+      0.6667754589522545
+    ],
+    "max_RF": 0.876427803188567,
+    "limiting_device": 25,
+    "budget_pass": true,
+    "service_pass": true,
+    "terminal_pass": true,
+    "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+    "independent_count_error": 1.5543122344752192e-15,
+    "boundary_steps": [
+      50000,
+      150000
+    ]
+  },
+  "dropout": {
+    "status": "completed",
+    "executed_steps": 250000,
+    "events": [
+      {
+        "step": 50000,
+        "accepted": false,
+        "reason": "planner_unavailable",
+        "backup_before": "4d99cc4dae8c5e8973e960a4e256da6df5902ca331a3468ddd557b9aa0f8e025",
+        "backup_after": "4d99cc4dae8c5e8973e960a4e256da6df5902ca331a3468ddd557b9aa0f8e025"
+      },
+      {
+        "step": 150000,
+        "accepted": false,
+        "reason": "planner_unavailable",
+        "backup_before": "4d99cc4dae8c5e8973e960a4e256da6df5902ca331a3468ddd557b9aa0f8e025",
+        "backup_after": "4d99cc4dae8c5e8973e960a4e256da6df5902ca331a3468ddd557b9aa0f8e025"
+      }
+    ],
+    "replay": {
+      "steps": 250000,
+      "RF_per_device": [
+        0.15950550262904772,
+        0.5346841363363426,
+        0.5130180162135151,
+        0.15455983146226654,
+        0.875594265884244,
+        0.07444025086547601,
+        0.07012805328299712,
+        0.8570600307315585,
+        0.6396006664408944,
+        0.604090705483337,
+        0.15673727032875576,
+        0.513222359758919,
+        0.5146789873901092,
+        0.16640421945975853,
+        0.8608904452659085,
+        0.0760436343732607,
+        0.06304152627383838,
+        0.8302947552605282,
+        0.6319534148493247,
+        0.6487639884440506,
+        0.16220579166418236,
+        0.5178593118375419,
+        0.521831400558216,
+        0.1688873029383422,
+        0.876427803188567,
+        0.07674494746747298,
+        0.07018494792326684,
+        0.8523389027053749,
+        0.6313894004098966,
+        0.6667754589522545
+      ],
+      "max_RF": 0.876427803188567,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "service_pass": true,
+      "terminal_pass": true,
+      "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+      "independent_count_error": 1.5543122344752192e-15,
+      "boundary_steps": [
+        50000,
+        150000
+      ]
+    }
+  },
+  "catalogue": [
+    {
+      "name": [
+        "original",
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        0,
+        0,
+        0
+      ],
+      "actions_sha256": "01ccb775fbfdf04770b28b5f45d23e3f1856a87acc7d1af9a23c9308d96b3142",
+      "rms_A": 28.421801496540695,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.89544640291959,
+          "work_J": 2200985.197093288,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.014486617706348943
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.04891295612979,
+          "work_J": -1792130.3391052291,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.04242173340949188
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.2107071201768955,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.11059269141057,
+      "nominal_peak_C": 60.628854747792836,
+      "neutral_point_peak_V": 19.617091267078884,
+      "max_window_edges": 28,
+      "peak_current_A": 457.10223125001573,
+      "peak_error_A": 101.26233814832267,
+      "RF_per_device": [
+        0.15978773994494283,
+        0.5175415572261344,
+        0.5101014262924369,
+        0.15880776652666606,
+        0.848981507002873,
+        0.07141342718846237,
+        0.0677778029053057,
+        0.8329637495391256,
+        0.623645683156695,
+        0.6329883013732688,
+        0.16447306134537187,
+        0.5039395878148042,
+        0.5146578405086228,
+        0.16500121317585117,
+        0.869598957140728,
+        0.07631670094774956,
+        0.0815858509705455,
+        0.8944147992831196,
+        0.6262257429896378,
+        0.6260408591484832,
+        0.15502461027082462,
+        0.5183948444513594,
+        0.5193781084198291,
+        0.16638836969927168,
+        0.8795067130563136,
+        0.07401136166479773,
+        0.0743005578018933,
+        0.8726818273639748,
+        0.6277372921960604,
+        0.6270830272073151
+      ],
+      "RF_max": 0.8944147992831196,
+      "limiting_device": 18,
+      "budget_pass": true,
+      "RF_over_budget": 0.22258972112764483,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 0.7776642533598728,
+        "initial_peak_bound_C": 40.25178470474686,
+        "max_current_A": 9.073846950260647e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        1,
+        1,
+        1
+      ],
+      "actions_sha256": "fc2ea3c1e9b9c21eb31b66f225741e373bbc4372cb72ee5413c7e87a86cf617b",
+      "rms_A": 28.40763656867329,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.84130495676661,
+          "work_J": 2198866.736615483,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.11072322971679802
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.085570427902546,
+          "work_J": -1790341.6404281438,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.1421879078381736
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.0838412067301664,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.15091397053607,
+      "nominal_peak_C": 60.78723418756336,
+      "neutral_point_peak_V": 22.15796546814068,
+      "max_window_edges": 28,
+      "peak_current_A": 451.5022775532818,
+      "peak_error_A": 103.55544550477299,
+      "RF_per_device": [
+        0.1704719770605222,
+        0.4282001646531478,
+        0.4341125584175821,
+        0.1690403942396269,
+        0.935459454010137,
+        0.09644064392028998,
+        0.10490239631365708,
+        0.9629603861854338,
+        0.6025382216467138,
+        0.5967717324863067,
+        0.16723128966087009,
+        0.4236765745678428,
+        0.42566215058353385,
+        0.16552595691966498,
+        0.9760773035154989,
+        0.099706491495804,
+        0.09163249602894244,
+        0.962194901823243,
+        0.5915915864271916,
+        0.5770520724255772,
+        0.16454223703103935,
+        0.43596546689583926,
+        0.4259182468996245,
+        0.1723823845936688,
+        0.9638435822336657,
+        0.09321404879169534,
+        0.10132488655414272,
+        0.9710031956315462,
+        0.5961820837645946,
+        0.5848589036155791
+      ],
+      "RF_max": 0.9760773035154989,
+      "limiting_device": 15,
+      "budget_pass": true,
+      "RF_over_budget": 0.24291276817275143,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 3.930084711598324,
+        "initial_peak_bound_C": 40.251740747617994,
+        "max_current_A": 8.437939404756243e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        2,
+        2,
+        2
+      ],
+      "actions_sha256": "a818f06b2c1a1e5f00fa7ea97bf572cfe4853bc60a7be6d5d6cdc7e425545e44",
+      "rms_A": 28.3995470306994,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.91435512160562,
+          "work_J": 2200318.3068859773,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.04478185087540496
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.97109885127934,
+          "work_J": -1793144.2145531334,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": -0.014128023170746693
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.9132562147581821,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.96195076656582,
+      "nominal_peak_C": 60.561429372181706,
+      "neutral_point_peak_V": 18.92938098974035,
+      "max_window_edges": 28,
+      "peak_current_A": 460.31916060904047,
+      "peak_error_A": 102.44872566751897,
+      "RF_per_device": [
+        0.16214950995305488,
+        0.516717813220546,
+        0.5027463444139713,
+        0.16197060383562817,
+        0.8706836067680147,
+        0.07555259131853626,
+        0.08270526966520901,
+        0.8768301046326811,
+        0.6250685494037989,
+        0.622773677970614,
+        0.15783793633744161,
+        0.5022864640666173,
+        0.5212312042710718,
+        0.16650238629645198,
+        0.8386182375042155,
+        0.07323358522339139,
+        0.07238805483524244,
+        0.8672197447007433,
+        0.6054626924243213,
+        0.6458006455134423,
+        0.16509118053486413,
+        0.5063562983117017,
+        0.4999468191126915,
+        0.17085897145535592,
+        0.848171291139485,
+        0.07214737735156404,
+        0.08198805971919648,
+        0.8812259410539296,
+        0.6359005438353108,
+        0.6370211527388674
+      ],
+      "RF_max": 0.8812259410539296,
+      "limiting_device": 28,
+      "budget_pass": true,
+      "RF_over_budget": 0.2193074584933722,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -1.9034412058521044,
+        "initial_peak_bound_C": 40.252803173155996,
+        "max_current_A": 8.154416263954245e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          3,
+          3,
+          3
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        3,
+        3,
+        3
+      ],
+      "actions_sha256": "0738f3ca9b1b6592dbbb805911a7c6f4e8d261d08c331e5f662953a653c2cc25",
+      "rms_A": 28.44552460156657,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.922119455554906,
+          "work_J": 2200355.6989678647,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.04308321768655479
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.088601368200855,
+          "work_J": -1788616.2358435893,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.23842380097541524
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.9200933712085902,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.49583352852733,
+      "nominal_peak_C": 61.04211476744093,
+      "neutral_point_peak_V": 25.738233094936,
+      "max_window_edges": 28,
+      "peak_current_A": 464.06038726664485,
+      "peak_error_A": 103.19998714588695,
+      "RF_per_device": [
+        0.1774969964217149,
+        0.37578221688140384,
+        0.36843404612364317,
+        0.17781252284862542,
+        1.0297692904178082,
+        0.10885997476024671,
+        0.10336577506151545,
+        1.0248219116512056,
+        0.5615325337338672,
+        0.5490867349314095,
+        0.18130144074850865,
+        0.36495928210522965,
+        0.36525653054999085,
+        0.179734572588353,
+        1.0963313657355183,
+        0.11973689534309305,
+        0.10756422127607333,
+        1.0261780985784612,
+        0.573318360355295,
+        0.5626579518330775,
+        0.1807307761186744,
+        0.3911660123889156,
+        0.35978652143352313,
+        0.17459549260904822,
+        1.0144080172962369,
+        0.10191086391262537,
+        0.10717169054768941,
+        1.0217391169694658,
+        0.5773540075225478,
+        0.5558985629992249
+      ],
+      "RF_max": 1.0963313657355183,
+      "limiting_device": 15,
+      "budget_pass": true,
+      "RF_over_budget": 0.27283995430101626,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -1.0268100965263096,
+        "initial_peak_bound_C": 40.254510944603744,
+        "max_current_A": 7.385821320677711e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        4,
+        4,
+        4
+      ],
+      "actions_sha256": "9dcdfff9135e25e2dbf1ad2cda4963d93bd57aab414de666eaac70af0dc8b742",
+      "rms_A": 28.553161169586584,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.88355067133982,
+          "work_J": 2190917.992418282,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.4718157397215268
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.43173568026362,
+          "work_J": -1786068.2891426408,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.3805376730648317
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.1279535315849762,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.286961153141,
+      "nominal_peak_C": 61.08403859106714,
+      "neutral_point_peak_V": 29.892740287936544,
+      "max_window_edges": 28,
+      "peak_current_A": 467.17291471008025,
+      "peak_error_A": 111.84353997709326,
+      "RF_per_device": [
+        0.16725624930807806,
+        0.3008773867840724,
+        0.3078062573482297,
+        0.16619328021083954,
+        1.2218122331214085,
+        0.16053555243524745,
+        0.14754294215867123,
+        1.2022464708097786,
+        0.5545560736443932,
+        0.5495554416055065,
+        0.16335257641007825,
+        0.3069214147930184,
+        0.2934573192651447,
+        0.16375122494230496,
+        1.227861787769522,
+        0.15432827080359082,
+        0.16509463772159758,
+        1.2583543260508843,
+        0.5265098324422234,
+        0.5366554768811244,
+        0.16946185533983205,
+        0.30497775197793164,
+        0.3076185495611861,
+        0.1658431347459151,
+        1.2075904413263365,
+        0.1555923815754401,
+        0.14139504936995906,
+        1.1922509727015118,
+        0.5639272314723959,
+        0.5489311637305065
+      ],
+      "RF_max": 1.2583543260508843,
+      "limiting_device": 18,
+      "budget_pass": true,
+      "RF_over_budget": 0.3131620124576779,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -1.0230360518497281,
+        "initial_peak_bound_C": 40.257245801849,
+        "max_current_A": 8.662131314929691e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        5,
+        5,
+        5
+      ],
+      "actions_sha256": "33119bd7e2985b7dd26353d8d049cc8b9df78f7e06681bfcfe2155b1c3e5fc6d",
+      "rms_A": 28.446841289430928,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.83476620054073,
+          "work_J": 2206484.187933988,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.23531943415535064
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.20124161203359,
+          "work_J": -1800934.6486487258,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": -0.44864604278626957
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.138331332201231,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.44240703240142,
+      "nominal_peak_C": 60.973136811414534,
+      "neutral_point_peak_V": 24.655810324374514,
+      "max_window_edges": 28,
+      "peak_current_A": 453.53423502276394,
+      "peak_error_A": 104.88859745636285,
+      "RF_per_device": [
+        0.17840999300012586,
+        0.3638710851578511,
+        0.364183439886046,
+        0.17672220291760174,
+        1.0852189766113245,
+        0.12150452085436515,
+        0.12267225214212535,
+        1.0654713757491434,
+        0.627838230946956,
+        0.6145497413130233,
+        0.17755635111717039,
+        0.367436892554755,
+        0.36093319660338524,
+        0.18081372957629638,
+        1.0799584115907284,
+        0.1225303798042522,
+        0.11846042990258397,
+        1.0704019702296574,
+        0.6243515648850972,
+        0.6337652616000116,
+        0.18030029692853916,
+        0.37059180956276017,
+        0.36156096660258524,
+        0.18311480237553682,
+        1.0905426348574514,
+        0.12224007888382124,
+        0.12720727176937704,
+        1.0869847894320546,
+        0.6239621248080403,
+        0.6178869235169574
+      ],
+      "RF_max": 1.0905426348574514,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "RF_over_budget": 0.27139933414036527,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 1.9910225509174266,
+        "initial_peak_bound_C": 40.25007768839046,
+        "max_current_A": 8.892669019255306e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          0,
+          1,
+          1
+        ]
+      ],
+      "completed": true,
+      "service_matched": true,
+      "policy": [
+        0,
+        1,
+        1
+      ],
+      "actions_sha256": "6ec89ba5dd05c63f3314a4f524abe7a586bf1dc2a3033fb99993e41ad17a7472",
+      "rms_A": 28.41706898392689,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.88912661160327,
+          "work_J": 2199577.0159118106,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.0784569336136273
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.05819126281195,
+          "work_J": -1786609.2064737147,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.3503675535836952
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.7130474740267041,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.28480356065748,
+      "nominal_peak_C": 60.80995255214407,
+      "neutral_point_peak_V": 21.182212131748024,
+      "max_window_edges": 28,
+      "peak_current_A": 454.4721979047583,
+      "peak_error_A": 105.9052614875539,
+      "RF_per_device": [
+        0.1679702657519919,
+        0.419151333696171,
+        0.4206521928326167,
+        0.16490980142851255,
+        0.9617722008605537,
+        0.10061839053475742,
+        0.09168164498020111,
+        0.9468245735201852,
+        0.5908006912417161,
+        0.5765420533317639,
+        0.16882365324821474,
+        0.4119308732525919,
+        0.42749145387553683,
+        0.17012243714515732,
+        0.9617764430171194,
+        0.09874443355198718,
+        0.09698534726424678,
+        0.9481436728514205,
+        0.5946441590332271,
+        0.6009367090008503,
+        0.17390087183438468,
+        0.43509648071046175,
+        0.42445543525119406,
+        0.17304984473377388,
+        0.9482649194426295,
+        0.09226904607082008,
+        0.09204603476646897,
+        0.9457694345792464,
+        0.5987971755961699,
+        0.5940527619788835
+      ],
+      "RF_max": 0.9617764430171194,
+      "limiting_device": 15,
+      "budget_pass": true,
+      "RF_over_budget": 0.23935376562407823,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -8.396866322424293,
+        "initial_peak_bound_C": 40.250145529472874,
+        "max_current_A": 6.983235107657375e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        0,
+        0,
+        1
+      ],
+      "actions_sha256": "a202012e3d29bfc130e700e566616e390b1f83f7b94195eae04b4af75c4d8cbf",
+      "rms_A": 28.43943227365275,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.89544640291959,
+          "work_J": 2200985.197093288,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.014486617706348943
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.10206907432311,
+          "work_J": -1788618.9573623734,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.23827200597427833
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.088513912684443,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.15168957872685,
+      "nominal_peak_C": 60.787453962785506,
+      "neutral_point_peak_V": 21.630869619303986,
+      "max_window_edges": 28,
+      "peak_current_A": 451.5022868500211,
+      "peak_error_A": 99.98237606470798,
+      "RF_per_device": [
+        0.17477026069760515,
+        0.42601725400159696,
+        0.43235447992609066,
+        0.178035298256878,
+        0.9427599486131882,
+        0.09727618346532699,
+        0.10542523802897807,
+        0.969286777914786,
+        0.6089858363974002,
+        0.6132673547272027,
+        0.1810027959697169,
+        0.42527346217406303,
+        0.429971236570339,
+        0.1806272022489052,
+        0.9623396641621899,
+        0.0989773520193375,
+        0.09161007964157286,
+        0.9594369256108196,
+        0.6141974861204275,
+        0.6063013602349056,
+        0.1659691330034028,
+        0.4346358538607607,
+        0.4282939961943489,
+        0.18178426765107558,
+        0.9532956397090784,
+        0.09248407546734379,
+        0.10162497547955521,
+        0.9734417219732512,
+        0.5957109121282981,
+        0.6026131473295447
+      ],
+      "RF_max": 0.9734417219732512,
+      "limiting_device": 28,
+      "budget_pass": true,
+      "RF_over_budget": 0.24225686068892144,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 1.8780395052429748,
+        "initial_peak_bound_C": 40.24991607477671,
+        "max_current_A": 7.509658449242257e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        0,
+        2,
+        2
+      ],
+      "actions_sha256": "03a8025f88982bdb5bcc1c90791d9e5ea71cbe348346f37d9c2965a8992d586c",
+      "rms_A": 28.352020359525255,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.81502706430763,
+          "work_J": 2201134.6294742445,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.0076982606807698105
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.97110561617773,
+          "work_J": -1793144.198283852,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": -0.014127115737888283
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.9015381066843068,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.96188923033554,
+      "nominal_peak_C": 60.561419068607684,
+      "neutral_point_peak_V": 18.929586218871915,
+      "max_window_edges": 28,
+      "peak_current_A": 460.31943141051005,
+      "peak_error_A": 104.79121739132876,
+      "RF_per_device": [
+        0.159871279948036,
+        0.5156895299627557,
+        0.5047812811367821,
+        0.16229379172190594,
+        0.8707257446425568,
+        0.07553541190247332,
+        0.08269634429547508,
+        0.8766952698969565,
+        0.621433606611439,
+        0.6264898193676185,
+        0.15700761926644322,
+        0.49931053799877284,
+        0.5175215826896231,
+        0.16461697070745399,
+        0.8380773583976037,
+        0.07320669908610891,
+        0.07236524352641267,
+        0.8675289149103217,
+        0.6066634508348047,
+        0.644940562976714,
+        0.16343950083234315,
+        0.5051462380925514,
+        0.4998315577194948,
+        0.16738564007720758,
+        0.848277104728156,
+        0.0721589044356394,
+        0.08199704614632225,
+        0.8815271212785215,
+        0.6343107852428493,
+        0.6337201764928071
+      ],
+      "RF_max": 0.8815271212785215,
+      "limiting_device": 28,
+      "budget_pass": true,
+      "RF_over_budget": 0.21938241210802034,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -1.9034412059505212,
+        "initial_peak_bound_C": 40.252803271161135,
+        "max_current_A": 5.659945606501942e-12,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        0,
+        0,
+        2
+      ],
+      "actions_sha256": "2792a6724259f473ead1d7cc5439a5b33096f207fd7610eb0b496ec107e64070",
+      "rms_A": 28.425796735312876,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.89544640291959,
+          "work_J": 2200985.197093288,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.014486617706348943
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.05989755111142,
+          "work_J": -1792416.1118338609,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.02648251890853874
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.2143845332576266,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.9680138397217,
+      "nominal_peak_C": 60.55120392700747,
+      "neutral_point_peak_V": 20.37193929799358,
+      "max_window_edges": 28,
+      "peak_current_A": 461.44542073353784,
+      "peak_error_A": 103.18916994508942,
+      "RF_per_device": [
+        0.15850063722548655,
+        0.5169951717726159,
+        0.50874987332763,
+        0.1611581779228303,
+        0.8893711393744278,
+        0.07972741681644882,
+        0.07164246372565133,
+        0.8500072686381462,
+        0.6204702880985565,
+        0.6444665353660505,
+        0.16733771432755573,
+        0.4943893721470454,
+        0.507964902009102,
+        0.1646472039965518,
+        0.8570812385852759,
+        0.07431002041230682,
+        0.07826499188589893,
+        0.8902353268541006,
+        0.6309380043717634,
+        0.6376312802768229,
+        0.153996600411818,
+        0.5067347657633741,
+        0.5115425858216132,
+        0.1676686962752524,
+        0.8583886784145075,
+        0.07425037819824439,
+        0.06889486415550548,
+        0.8512449787115342,
+        0.629949535604688,
+        0.632991695897523
+      ],
+      "RF_max": 0.8902353268541006,
+      "limiting_device": 18,
+      "budget_pass": true,
+      "RF_over_budget": 0.22154959119779385,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -0.7618116627375099,
+        "initial_peak_bound_C": 40.253612365430165,
+        "max_current_A": 5.659945606501942e-12,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        1,
+        0,
+        0
+      ],
+      "actions_sha256": "b59f76edfa1317ec30fda8be9693147dda01abe7ad80b6b029457cdc185e0d19",
+      "rms_A": 28.37145644191042,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.828697294296454,
+          "work_J": 2204322.566855434,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.13712213888837305
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.005887521942924,
+          "work_J": -1790359.9791269698,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.1411650514737611
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.9436110375473642,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.2234807830098,
+      "nominal_peak_C": 60.688823080879835,
+      "neutral_point_peak_V": 18.88357073525073,
+      "max_window_edges": 28,
+      "peak_current_A": 460.98684984591455,
+      "peak_error_A": 106.14663459085722,
+      "RF_per_device": [
+        0.15880650151047435,
+        0.5036851326223435,
+        0.5135587817771612,
+        0.15680448170529257,
+        0.8567248938693078,
+        0.06928605033089562,
+        0.07232763220849057,
+        0.8472580944409315,
+        0.6335150436703729,
+        0.6138174549390739,
+        0.16064069087416508,
+        0.5065713413214605,
+        0.5307250213598811,
+        0.16678898575231785,
+        0.8574354591887279,
+        0.07159479241558765,
+        0.0764323174948981,
+        0.8940425051920704,
+        0.6222683642042233,
+        0.6718361896345738,
+        0.1631264519300748,
+        0.5310414064101376,
+        0.5132747036116285,
+        0.16769102996694762,
+        0.8768292364226052,
+        0.07647365478681269,
+        0.07499755870184219,
+        0.8585594685690426,
+        0.6464856625987057,
+        0.6337309890478423
+      ],
+      "RF_max": 0.8940425051920704,
+      "limiting_device": 18,
+      "budget_pass": true,
+      "RF_over_budget": 0.22249706966663307,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 11.9348952966713,
+        "initial_peak_bound_C": 40.2517323292657,
+        "max_current_A": 8.145854847866902e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        1,
+        1,
+        0
+      ],
+      "actions_sha256": "315bd5a537de28660d924042aa5fe573c30a989529bb4a1e0eca5fba75345fd3",
+      "rms_A": 28.394742695168016,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.84130495676661,
+          "work_J": 2198866.736615483,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.11072322971679802
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.04894375073594,
+          "work_J": -1792130.5138551644,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.04241198658474842
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.108562269808189,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.10960051208335,
+      "nominal_peak_C": 60.62853933291593,
+      "neutral_point_peak_V": 19.617742122492448,
+      "max_window_edges": 28,
+      "peak_current_A": 457.10172684900886,
+      "peak_error_A": 103.55544550477299,
+      "RF_per_device": [
+        0.15602950271730068,
+        0.5146823950622473,
+        0.5069152029347646,
+        0.15016482790521699,
+        0.8487455746891278,
+        0.07139823571038902,
+        0.06775883005782381,
+        0.8328972648359599,
+        0.619760305720228,
+        0.6186552810555166,
+        0.15188280589282038,
+        0.5039736201277909,
+        0.5128633872496505,
+        0.15323504712962022,
+        0.8692675141948848,
+        0.07629216833699175,
+        0.0815615012417521,
+        0.8942159053295448,
+        0.6039678093963108,
+        0.6016353984857057,
+        0.15030429343828028,
+        0.5162960848185275,
+        0.5190952918979714,
+        0.15829401745287583,
+        0.8796559967609608,
+        0.07400563475825754,
+        0.0742875043563759,
+        0.8726233014910812,
+        0.6130890286225976,
+        0.6097156569412782
+      ],
+      "RF_max": 0.8942159053295448,
+      "limiting_device": 18,
+      "budget_pass": true,
+      "RF_over_budget": 0.22254022312102006,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 0.7776642532655711,
+        "initial_peak_bound_C": 40.25178417807154,
+        "max_current_A": 5.659945606501942e-12,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "completed": true,
+      "service_matched": true,
+      "policy": [
+        1,
+        2,
+        2
+      ],
+      "actions_sha256": "0c449b12a57bee1dab429b68cf5be87b52016f0452527b55ff08e53bdb39d3a7",
+      "rms_A": 28.411157960438995,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.904057807482154,
+          "work_J": 2204297.287476022,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.13597375691295618
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.02653703391069,
+          "work_J": -1792571.151298921,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.017835062233649106
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.4407401795111483,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.51457338329135,
+      "nominal_peak_C": 60.908562084299774,
+      "neutral_point_peak_V": 19.669200781728055,
+      "max_window_edges": 28,
+      "peak_current_A": 447.7710455063784,
+      "peak_error_A": 102.63676983790724,
+      "RF_per_device": [
+        0.16177609656913566,
+        0.5307368845917145,
+        0.48973213562364937,
+        0.16234047217101896,
+        0.8916329354420907,
+        0.0802051882177948,
+        0.06438302150080963,
+        0.8266968353112759,
+        0.6563899462335032,
+        0.6383177165004451,
+        0.17083258999489603,
+        0.5208349783251341,
+        0.5085119324035043,
+        0.1598444787314442,
+        0.9007016870889113,
+        0.08342047809257712,
+        0.06854286888479709,
+        0.8541504670412037,
+        0.6489129237487948,
+        0.6105623878266264,
+        0.16707420119324637,
+        0.5142970888501647,
+        0.5144517407430439,
+        0.16029369238179905,
+        0.8999714136819503,
+        0.08162801311900227,
+        0.0649630592947955,
+        0.8308905758874231,
+        0.6312891772039309,
+        0.6144896042519556
+      ],
+      "RF_max": 0.9007016870889113,
+      "limiting_device": 15,
+      "budget_pass": true,
+      "RF_over_budget": 0.22415431577050357,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -0.8321430318785192,
+        "initial_peak_bound_C": 40.251533134318805,
+        "max_current_A": 4.849428540422904e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "completed": true,
+      "service_matched": true,
+      "policy": [
+        1,
+        1,
+        2
+      ],
+      "actions_sha256": "f022a7d4c1b9cbfbf7c8a0a61aeabb54eb17570249fb05deeed910eae17314dc",
+      "rms_A": 28.384905684253535,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.84130495676661,
+          "work_J": 2198866.736615483,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.11072322971679802
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.028901946551635,
+          "work_J": -1793254.0128828401,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": -0.020252117437620707
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.855281487406968,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.63786244320242,
+      "nominal_peak_C": 60.99007931110319,
+      "neutral_point_peak_V": 20.12478129799085,
+      "max_window_edges": 28,
+      "peak_current_A": 464.4133871253964,
+      "peak_error_A": 103.69321465575115,
+      "RF_per_device": [
+        0.15915380625945033,
+        0.5212589778883561,
+        0.5050080877533091,
+        0.14955097969677505,
+        0.8833397237130516,
+        0.07995657168785672,
+        0.0699258096941904,
+        0.8366520314668356,
+        0.6386528886415267,
+        0.6159232830051159,
+        0.1537692822787334,
+        0.507284294497922,
+        0.4927814340112371,
+        0.15404973631316551,
+        0.9131740393372927,
+        0.08639015567967799,
+        0.08072510745069311,
+        0.8837241315227952,
+        0.6143076494968478,
+        0.5943308373961768,
+        0.15368268032135643,
+        0.49966109297793726,
+        0.5093825049826871,
+        0.15827629886059733,
+        0.8900537392093933,
+        0.07931098984755422,
+        0.06480547177183907,
+        0.8212859317891369,
+        0.6199605343535827,
+        0.609591487870783
+      ],
+      "RF_max": 0.9131740393372927,
+      "limiting_device": 15,
+      "budget_pass": true,
+      "RF_over_budget": 0.22725826419689157,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -0.7806328805629035,
+        "initial_peak_bound_C": 40.25257424287387,
+        "max_current_A": 7.68188126299213e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "completed": true,
+      "service_matched": true,
+      "policy": [
+        2,
+        0,
+        0
+      ],
+      "actions_sha256": "ba175f23234349683c8bf0a6972251b614c0f40b782e16438399a2e309908c34",
+      "rms_A": 28.343215496878376,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.826024227919206,
+          "work_J": 2201304.0916015925,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.93415483664809,
+          "work_J": -1792890.9145093053,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.0
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 0.8161685530440749,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.81544285467749,
+      "nominal_peak_C": 60.42261355455918,
+      "neutral_point_peak_V": 20.384193910128758,
+      "max_window_edges": 28,
+      "peak_current_A": 448.89732251496025,
+      "peak_error_A": 107.97750952731153,
+      "RF_per_device": [
+        0.15950550262904772,
+        0.5346841363363426,
+        0.5130180162135151,
+        0.15455983146226654,
+        0.875594265884244,
+        0.07444025086547601,
+        0.07012805328299712,
+        0.8570600307315585,
+        0.6396006664408944,
+        0.604090705483337,
+        0.15673727032875576,
+        0.513222359758919,
+        0.5146789873901092,
+        0.16640421945975853,
+        0.8608904452659085,
+        0.0760436343732607,
+        0.06304152627383838,
+        0.8302947552605282,
+        0.6319534148493247,
+        0.6487639884440506,
+        0.16220579166418236,
+        0.5178593118375419,
+        0.521831400558216,
+        0.1688873029383422,
+        0.876427803188567,
+        0.07674494746747298,
+        0.07018494792326684,
+        0.8523389027053749,
+        0.6313894004098966,
+        0.6667754589522545
+      ],
+      "RF_max": 0.876427803188567,
+      "limiting_device": 25,
+      "budget_pass": true,
+      "RF_over_budget": 0.21811336357204586,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -4.861288011882392,
+        "initial_peak_bound_C": 40.25226139108409,
+        "max_current_A": 6.974645085933406e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          2,
+          2,
+          0
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        2,
+        2,
+        0
+      ],
+      "actions_sha256": "6b65c87fbfbb36ca16881008f6d494f2e152c34939180fcc4dc5eec7c3751219",
+      "rms_A": 28.42189530232063,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.91435512160562,
+          "work_J": 2200318.3068859773,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.04478185087540496
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.024301210871975,
+          "work_J": -1791524.994930834,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.07618531431094112
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.2039066739595283,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.93352853037037,
+      "nominal_peak_C": 60.53899197617851,
+      "neutral_point_peak_V": 19.8198569430592,
+      "max_window_edges": 28,
+      "peak_current_A": 455.0438290818705,
+      "peak_error_A": 102.44872566751897,
+      "RF_per_device": [
+        0.16268963652100277,
+        0.5254892729221815,
+        0.522132989446111,
+        0.1629469737299039,
+        0.8743870314552294,
+        0.0783230623076811,
+        0.06664318986726392,
+        0.818723247611561,
+        0.6305005747812191,
+        0.6583062201202796,
+        0.1580956100013337,
+        0.5186313530870659,
+        0.5175062391165619,
+        0.16086174101608877,
+        0.8593575314986013,
+        0.07906105153320855,
+        0.07287262079421428,
+        0.8583666905211559,
+        0.6138397286411535,
+        0.6128692555536654,
+        0.1598979961397482,
+        0.5072995277074488,
+        0.5277678698815332,
+        0.16641374282469285,
+        0.8531970481444997,
+        0.06777307332541534,
+        0.06538414788568901,
+        0.8318447832249193,
+        0.6299263555075335,
+        0.6407343907040669
+      ],
+      "RF_max": 0.8743870314552294,
+      "limiting_device": 5,
+      "budget_pass": true,
+      "RF_over_budget": 0.2176054842174412,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 0.6859611206794438,
+        "initial_peak_bound_C": 40.25269046468168,
+        "max_current_A": 9.015160043479039e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        2,
+        1,
+        1
+      ],
+      "actions_sha256": "e7e980119ebf937afdd6609fba0b5a9665f876063eecc187d7b2a32d4840d05f",
+      "rms_A": 28.402547843362747,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.83062931144082,
+          "work_J": 2199841.944129358,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.06642187591495526
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.0855651067062,
+          "work_J": -1790341.63014619,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.14218848132279804
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.0838320260542789,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.15110345912534,
+      "nominal_peak_C": 60.787287667564684,
+      "neutral_point_peak_V": 22.157967395723638,
+      "max_window_edges": 28,
+      "peak_current_A": 451.50227848396867,
+      "peak_error_A": 106.75369959744435,
+      "RF_per_device": [
+        0.1687095474954602,
+        0.4288423994215696,
+        0.43540031001400825,
+        0.1692139683538712,
+        0.9357428020159245,
+        0.09644750674920832,
+        0.10491725895166965,
+        0.9629668086500073,
+        0.5996082074238208,
+        0.5981502911631863,
+        0.1667403112288716,
+        0.422954458905223,
+        0.4259362437184361,
+        0.16705571778529135,
+        0.9761893322928705,
+        0.09969619030807622,
+        0.09162346054734409,
+        0.9622325153865828,
+        0.5848153125802376,
+        0.5825250530852408,
+        0.1689643226969694,
+        0.4339641550679863,
+        0.4236954865836034,
+        0.16684576937381299,
+        0.9635216491284148,
+        0.09321971572331059,
+        0.1013109679602628,
+        0.9711069792752,
+        0.5983338204638694,
+        0.5837321303320057
+      ],
+      "RF_max": 0.9761893322928705,
+      "limiting_device": 15,
+      "budget_pass": true,
+      "RF_over_budget": 0.24294064836249493,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 3.9300847115963355,
+        "initial_peak_bound_C": 40.25174074548003,
+        "max_current_A": 8.437939404742145e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "original",
+        [
+          2,
+          2,
+          1
+        ]
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        2,
+        2,
+        1
+      ],
+      "actions_sha256": "c36399426a640456268922e077a34dc5dff78ae5af652225a4c752e623a27ad7",
+      "rms_A": 28.432278334139173,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.91435512160562,
+          "work_J": 2200318.3068859773,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.04478185087540496
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.05899754039165,
+          "work_J": -1788344.3881419434,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.2535863353742425
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.0270733620138666,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 73.24594466488341,
+      "nominal_peak_C": 60.77953391120374,
+      "neutral_point_peak_V": 21.71467988942277,
+      "max_window_edges": 28,
+      "peak_current_A": 452.84506347164734,
+      "peak_error_A": 102.44872566751897,
+      "RF_per_device": [
+        0.18027732949063482,
+        0.4314699923339311,
+        0.42062400411190143,
+        0.17390064585659487,
+        0.9845629326343421,
+        0.10256766365002044,
+        0.09301118395169763,
+        0.9363840476340393,
+        0.6164167928183071,
+        0.5966773748683017,
+        0.1742202936798223,
+        0.4237148143247269,
+        0.4171780319705763,
+        0.1791001737632885,
+        0.9590134560206519,
+        0.09309817106676775,
+        0.1013305945150807,
+        0.9768659109400595,
+        0.5844334971887833,
+        0.6199710976465171,
+        0.17807274730821046,
+        0.42981860479469397,
+        0.4281622398384629,
+        0.18518018518656298,
+        0.9563835452070678,
+        0.09838444579706906,
+        0.08906502202810702,
+        0.9238781011612087,
+        0.6236609127698394,
+        0.6261460517553767
+      ],
+      "RF_max": 0.9845629326343421,
+      "limiting_device": 5,
+      "budget_pass": true,
+      "RF_over_budget": 0.245024555478451,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -1.07378547698034,
+        "initial_peak_bound_C": 40.25070087548997,
+        "max_current_A": 8.276681581294758e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "Peng",
+        "weight_ratio_025"
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        8,
+        0
+      ],
+      "actions_sha256": "79131d9ec0a494210fc964b2f13fb9501af4ee8baba91503f6c597ad652aa37a",
+      "rms_A": 89.76024781128065,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 104.04233142303634,
+          "work_J": 440489.55400191556,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -79.98960908297632
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 111.44257780816015,
+          "work_J": -968223.7298256041,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 45.99650642489889
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.9535876465183986,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 62.34092161731513,
+      "nominal_peak_C": 54.395252779250846,
+      "neutral_point_peak_V": 89.99871965028868,
+      "max_window_edges": 30,
+      "peak_current_A": 586.6397541486957,
+      "peak_error_A": 277.1955960893007,
+      "RF_per_device": [
+        0.0183206187513268,
+        0.05399037419519761,
+        0.05413035695410042,
+        0.01946254733463717,
+        0.1377707260045614,
+        0.02670506726092216,
+        0.026096253930423502,
+        0.14555050664120078,
+        0.004250089779677341,
+        0.004598874761139251,
+        0.016712911154400212,
+        0.045072037601793374,
+        0.04402948054874258,
+        0.01715572576329323,
+        0.14030005696038605,
+        0.03016031172527101,
+        0.03236748065319289,
+        0.1532100655449111,
+        0.00414794609056437,
+        0.0039010109738785896,
+        0.015266067333112596,
+        0.041126937045789944,
+        0.04639823265475256,
+        0.018679996578940677,
+        0.13204011706443058,
+        0.02786794048738272,
+        0.028402115332730283,
+        0.1339627910359675,
+        0.0037060682581566396,
+        0.0037290014859992847
+      ],
+      "RF_max": 0.1532100655449111,
+      "limiting_device": 18,
+      "budget_pass": true,
+      "RF_over_budget": 0.038128825452042776,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 33.63175282580438,
+        "initial_peak_bound_C": 40.33659933503079,
+        "max_current_A": 6.477776835768359e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "Peng",
+        "lowest_matched_RF"
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        8,
+        1
+      ],
+      "actions_sha256": "4989e3c676691f7be35359371fc55a2620569d34f46e3fe8be267974100cd276",
+      "rms_A": 28.411751463740256,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.86137917019616,
+          "work_J": 2197785.327534827,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.15984906765904477
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 34.06550413029985,
+          "work_J": -1785550.3731525964,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.40942487338767514
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.2286171342693684,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.71020324000891,
+      "nominal_peak_C": 60.406009313042496,
+      "neutral_point_peak_V": 19.89352075049308,
+      "max_window_edges": 28,
+      "peak_current_A": 450.03960301752755,
+      "peak_error_A": 107.63771568830873,
+      "RF_per_device": [
+        0.16286034554907258,
+        0.4880616164372339,
+        0.47540093452083865,
+        0.16094812013082674,
+        0.8706084013455743,
+        0.0730697381564382,
+        0.08077956281030968,
+        0.8810941579738182,
+        0.623666078098541,
+        0.6107089667027251,
+        0.1539199079296803,
+        0.47157578249456167,
+        0.47725461045100886,
+        0.15729241769475616,
+        0.8382214515329763,
+        0.07142576876117472,
+        0.07505833557442526,
+        0.8534840303957559,
+        0.624232825876549,
+        0.6268942666825168,
+        0.15980079131838756,
+        0.4757586533868539,
+        0.4765836032745399,
+        0.15599544958935974,
+        0.8349696710065174,
+        0.06812668317710824,
+        0.07375138207243603,
+        0.8589010962210839,
+        0.609724256142732,
+        0.6261585471819786
+      ],
+      "RF_max": 0.8810941579738182,
+      "limiting_device": 8,
+      "budget_pass": true,
+      "RF_over_budget": 0.21927466212296903,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": -0.4460471673429586,
+        "initial_peak_bound_C": 40.251598890120256,
+        "max_current_A": 8.611796224366102e-47,
+        "decay_a": 0.9957081611085538
+      }
+    },
+    {
+      "name": [
+        "Peng",
+        "lowest_matched_error"
+      ],
+      "completed": true,
+      "service_matched": false,
+      "policy": [
+        8,
+        2
+      ],
+      "actions_sha256": "987f04ebd10872337fe84224be33adc258e5f577b4b1be966d56f29e9d33c591",
+      "rms_A": 28.397871470019535,
+      "service": {
+        "traction": {
+          "steps": 100000,
+          "duration_s": 20.0,
+          "rms_A": 33.88855015271701,
+          "work_J": 2201057.210027085,
+          "reference_work_J": 2208427.233567058,
+          "work_change_vs_thermal_percent": -0.01121524170373547
+        },
+        "regeneration": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 33.98900291696646,
+          "work_J": -1791609.0841119862,
+          "reference_work_J": -1793008.6049673657,
+          "work_change_vs_thermal_percent": 0.07149516944648424
+        },
+        "idle": {
+          "steps": 75000,
+          "duration_s": 15.0,
+          "rms_A": 1.2778571380720665,
+          "work_J": 0.0,
+          "reference_work_J": 0.0,
+          "work_change_vs_thermal_percent": null
+        }
+      },
+      "peak_bound_C": 72.78391300611051,
+      "nominal_peak_C": 60.42797566748078,
+      "neutral_point_peak_V": 19.302787556165015,
+      "max_window_edges": 28,
+      "peak_current_A": 460.9864973845695,
+      "peak_error_A": 105.21354854160057,
+      "RF_per_device": [
+        0.16342909141094872,
+        0.5136037242590367,
+        0.5233564380333183,
+        0.15810116152474754,
+        0.8634625279877295,
+        0.07353381758239622,
+        0.07047465118079563,
+        0.8517462911736199,
+        0.6367297445791934,
+        0.6266651718317565,
+        0.1596458169616738,
+        0.5142662409824286,
+        0.518086123814454,
+        0.1629263483998827,
+        0.864603283868043,
+        0.07255506876051161,
+        0.07541156629670803,
+        0.8800133986017314,
+        0.6212184821569813,
+        0.6507565299443133,
+        0.15860015007081305,
+        0.5427424156235243,
+        0.515211432060857,
+        0.16849734295448493,
+        0.8693069286216303,
+        0.07606732203162236,
+        0.06635959420620992,
+        0.8520470054170047,
+        0.6456815903502858,
+        0.64099960476976
+      ],
+      "RF_max": 0.8800133986017314,
+      "limiting_device": 18,
+      "budget_pass": true,
+      "RF_over_budget": 0.21900569751344817,
+      "terminal": {
+        "pass_terminal": true,
+        "checks": {
+          "zero_drop_at_lookup_index0": true,
+          "current_in_deadband": true,
+          "old_switch000": true,
+          "window_valid": true,
+          "NP_current_and_idle_limit": true,
+          "thermal_nonnegative_and_safe": true
+        },
+        "idle_NP_limit_V": 7.183524919446426,
+        "initial_peak_bound_C": 40.25391482464143,
+        "max_current_A": 8.808576588217769e-47,
+        "decay_a": 0.9957081611085538
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "traction_window_s": [
+    5,
+    21
+  ],
+  "brake_window_s": [
+    30,
+    42
+  ],
+  "traction_DC_MJ": 7.255801328366439,
+  "traction_fig8_MJ": 6.6599212034383966,
+  "traction_kinematic_MJ": 5.554712796493487,
+  "traction_consistency": {
+    "MAE_kW": 37.22135661030777,
+    "rms_kW": 41.682053505305724,
+    "bias_kW": -37.22135661030777
+  },
+  "traction_kinematic_error": {
+    "MAE_kW": 105.95484716496621,
+    "rms_kW": 108.85401883853936,
+    "bias_kW": -105.95484716496621
+  },
+  "brake_grid_return_MJ": 0.42007633630082214,
+  "brake_kinematic_MJ": 5.58425997419898,
+  "brake_pulse_peak_kW": 942.6934097421204,
+  "chopper_upper_edge_peak_A": 1582.9560585885486
+}
