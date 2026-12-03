@@ -21,7 +21,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-joint-figures-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-dynamic-bench-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -249,6 +249,27 @@ $curves = Join-Path $run 'phase-curves.json'
 ~~~
 
 The collector checks the switching hashes, the shared prefix, the traction metrics and all 30 terminal charges against the archived results. The first figure shows the intersection of the current and rainflow limits, with the signed work check identified separately. The second figure distinguishes rainflow already settled during replay from the terminal count. The first sampled budget exceedance for the thermal selection is at 27.4 s, during motoring.
+
+### Held-out dynamic traction–braking bench replay
+
+The [protocol](P2_Reviewer_Reproducibility/dynamic_bench/dynamic_protocol.json) was committed before running the converter. It uses the full 120 s driving cycle in [Fedele et al., Fig. 13](https://doi.org/10.1109/TTE.2022.3175097). The motor-side power supplies the request. The independently extracted DC-source curves provide a consistency comparison. The published instrumentation details do not establish independent metering of the two sides. The rig acquisition is separate from the steady-current cases above. Both come from the same research programme. The protocol transfers the earlier phase-current allowance unchanged and fixes the reference rule, both 0.5% electrical-service tolerances with no RMS increment, the 36 policies, and dropout times.
+
+Of the 36 policies, 30 complete the replay and 13 distinct sequences match service. All 13 are under budget, so the hard selector retains the thermal optimum. The supervisor accepts a distinct certified continuation at 40 s in the separate dropout test and completes after the missing proposal at 80 s.
+
+Obtain the exact [author manuscript from the University of Birmingham](https://pure-oai.bham.ac.uk/ws/portalfiles/portal/169590307/NPC_based_Multi_Source_Inverters_for_Multimode_DC_Rail_Traction_Systems.pdf). Use a Python environment with PyMuPDF and NumPy for vector extraction. The runner checks both the protocol and the resulting numeric trace by hash. Run the converter commands below with the pinned Python environment in `P2_Reviewer_Reproducibility`.
+
+~~~powershell
+$publishedPdf = (Resolve-Path '<path-to-downloaded-pdf>').Path
+$trace = Join-Path $run 'fedele-fig13.csv'
+$result = Join-Path $run 'dynamic-bench'
+# Set $DigitizerPython to a Python executable with PyMuPDF and NumPy.
+& $DigitizerPython -I -B dynamic_bench/digitize_drive.py $publishedPdf $trace
+& $Python -I -B dynamic_bench/run_dynamic.py . $trace $result --workers 4
+& $Python -I -B dynamic_bench/verify_dynamic.py . $trace $result
+& $Python -I -B dynamic_bench/check_power.py . $trace $result (Join-Path $run 'dynamic-power-check.json')
+~~~
+
+Use `dynamic_bench/replay` as the result-directory argument to audit the [archived results and action sequences](P2_Reviewer_Reproducibility/dynamic_bench/replay) directly. The power check reconstructs signed motor-port electrical energy from the simulated switching actions after the conduction drops. It is a diagnostic on the chosen schedules. The electrical comparisons concern the motor and source powers. Junction-temperature histories and a physical life allocation require separate validation.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 

@@ -1,0 +1,50 @@
+{
+  "bench_to_benchmark_nominal_power_gain": 131.1768679112289,
+  "comparison": {
+    "thermal": {
+      "actions_sha256": "69153fc3e01911d462c01476e642b87a0adfc8f66ef1c1f744154a413ccd71d7",
+      "values": {
+        "traction": {
+          "model_motor_AC_Wh": 59.39126961395466,
+          "reported_motor_AC_Wh": 59.5770551425,
+          "relative_to_reported": -0.0031184073818513723
+        },
+        "braking": {
+          "model_motor_AC_Wh": -10.450697492594877,
+          "reported_motor_AC_Wh": -10.47913137125,
+          "relative_to_reported": 0.002713381257260806
+        }
+      }
+    },
+    "hard": {
+      "actions_sha256": "69153fc3e01911d462c01476e642b87a0adfc8f66ef1c1f744154a413ccd71d7",
+      "values": {
+        "traction": {
+          "model_motor_AC_Wh": 59.39126961395466,
+          "reported_motor_AC_Wh": 59.5770551425,
+          "relative_to_reported": -0.0031184073818513723
+        },
+        "braking": {
+          "model_motor_AC_Wh": -10.450697492594877,
+          "reported_motor_AC_Wh": -10.47913137125,
+          "relative_to_reported": 0.002713381257260806
+        }
+      }
+    },
+    "soft": {
+      "actions_sha256": "b8d1c47e9515be2b64d8251a8340d8c8de36a1d9160ab358caa4c8154f1585f7",
+      "values": {
+        "traction": {
+          "model_motor_AC_Wh": 59.39028303436291,
+          "reported_motor_AC_Wh": 59.5770551425,
+          "relative_to_reported": -0.0031349671058826063
+        },
+        "braking": {
+          "model_motor_AC_Wh": -10.41835899748119,
+          "reported_motor_AC_Wh": -10.47913137125,
+          "relative_to_reported": 0.005799371304337462
+        }
+      }
+    }
+  }
+}
