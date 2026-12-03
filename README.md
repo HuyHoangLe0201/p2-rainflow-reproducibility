@@ -21,7 +21,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-joint-schedule-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-joint-figures-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -239,6 +239,16 @@ $joint = Join-Path $run 'joint-schedule'
 ~~~
 
 Use `joint_schedule/replay` as the verifier's second argument to check the [archived catalogue and switching witnesses](P2_Reviewer_Reproducibility/joint_schedule/replay). The verifier checks the common selection and both tolerance diagnostics. The runner replays every selected sequence and calculates arithmetic charge bounds on simulated temperature samples.
+
+The two manuscript figures for this case use the [archived 0.1 s replay samples](P2_Reviewer_Reproducibility/joint_schedule/figures/phase_curves.json) and the common catalogue above. Regenerate both TikZ figures from the same working directory.
+
+~~~powershell
+$curves = Join-Path $run 'phase-curves.json'
+& $Python -I -B joint_schedule/figures/collect_phase_curves.py . $curves
+& $Python -I -B joint_schedule/figures/build_phase_figures.py joint_schedule/replay/result.json $curves (Join-Path $run 'phase-tikz')
+~~~
+
+The collector checks the switching hashes, the shared prefix, the traction metrics and all 30 terminal charges against the archived results. The first figure shows the intersection of the current and rainflow limits, with the signed work check identified separately. The second figure distinguishes rainflow already settled during replay from the terminal count. The first sampled budget exceedance for the thermal selection is at 27.4 s, during motoring.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
