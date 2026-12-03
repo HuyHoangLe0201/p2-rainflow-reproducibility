@@ -88,10 +88,21 @@ def bound_witnesses(archive, source, protocol, report, actions, output):
     assert metadata["model_sha256"] == report["model_sha256"]
     from rf_enclosure import decimal_bound, enclose
 
+    traces = {label: actions[label] for label in actions.files}
+    minimum = min((r for r in report["catalogue"] if r["completed"] and r["service_matched"]),
+                  key=lambda r: r["RF_max"])
+    if not any(experiment.fingerprint(trace.tobytes()) == minimum["actions_sha256"]
+               for trace in traces.values()):
+        family, key = minimum["name"]
+        plan = experiment.generate((family, tuple(key) if family == "original" else key))
+        assert not isinstance(plan, dict)
+        assert experiment.fingerprint(plan.actions.tobytes()) == minimum["actions_sha256"]
+        np.testing.assert_array_equal(plan.damage, [float(v) for v in minimum["RF_per_device"]])
+        traces["minimum_matched"] = plan.actions
+
     bounds = {}
     budget = Fraction(report["frozen_parameters"]["budget"])
-    for label in actions.files:
-        trace = actions[label]
+    for label, trace in traces.items():
         n, mask, _, _, _, snapshot, _, temps = b.verify_replay(profile, phases, trace, *tables, record_rf=True)
         assert n == report["steps"] and not mask
         assert duration.terminal_check(snapshot, *tables[:2])["pass_terminal"]

@@ -20,7 +20,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-fch2rail-locked-2026-12-02 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-fch2rail-transfer-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -105,6 +105,24 @@ $trial = Join-Path $run 'locked-rail'
 ~~~
 
 The first command generates the full catalogue and replays the retained schedule if there is one. The verifier reconstructs service matching, selector ranking and the budget decision from [the catalogue and manager events](P2_Reviewer_Reproducibility/locked_rail/locked_rail_result.json). It checks the [saved switching vectors](P2_Reviewer_Reproducibility/locked_rail/witness_actions.npz) against the archive hashes. Use `locked_rail` instead of `$trial` (and omit `--enclose`) to check the archived results without regenerating the schedules. The [RF enclosures](P2_Reviewer_Reproducibility/locked_rail/locked_rail_enclosure.json) bound the terminal counting operation on recorded numerical temperature samples.
+
+### Budget transfer to the reverse traversal
+
+The paired FCH2Rail test uses 882–1130 s to set the allowance and 8391–8639 s to test it on the reverse traversal of the same interstation link. The [frozen protocol](P2_Reviewer_Reproducibility/rail_transfer/transfer_protocol.json) fixes the wheel-power conversion, the 21 candidates, the shared service rules and both missing-update times. The included traction and electrical braking force curves are unchanged from the same CC BY 4.0 DLR dataset as the route trajectory.
+
+Run from the same environment and working directory.
+
+~~~powershell
+$railSource = Resolve-Path P2_PublicRail_FCH2Rail_20261122
+$railSpec = Resolve-Path rail_transfer/transfer_protocol.json
+$dev = Join-Path $run 'rail-development'
+$test = Join-Path $run 'rail-holdout'
+& $Python -I -B rail_transfer/run_transfer.py . $railSource $railSpec development $dev --workers 4
+& $Python -I -B rail_transfer/run_transfer.py . $railSource $railSpec holdout $test --workers 4 --budget (Join-Path $dev 'budget_lock.json') --development (Join-Path $dev 'result.json')
+& $Python -I -B rail_transfer/verify_transfer.py . $railSource $railSpec $dev $test --enclosure (Join-Path $run 'rail-enclosure.json')
+~~~
+
+The holdout runner checks the development result hash before using its [frozen budget](P2_Reviewer_Reproducibility/rail_transfer/development/budget_lock.json). To verify the archived runs, set `$dev` to `rail_transfer/development` and `$test` to `rail_transfer/holdout` and run only the verifier. The optional enclosure check replays the thermal witness and regenerates the lowest-charge matched sequence if needed. The archived bounds cover the terminal count on the recorded numerical temperatures. The data map and the budget are benchmark assumptions.
 
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
