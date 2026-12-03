@@ -156,6 +156,20 @@ $madridRun = Join-Path $run 'madrid'
 
 Use `madrid_dc/replay` as the third argument to verify the [archived run](P2_Reviewer_Reproducibility/madrid_dc/replay/result.json). The optional enclosure repeats the DC-port calculation and bounds the terminal rainflow count on the numerical temperature samples. To regenerate the trace, download the [published Figure 6](https://ars.els-cdn.com/content/image/1-s2.0-S0263224121007454-gr6_lrg.jpg) as `madrid-fig6-large.jpg` in a separate directory and run `digitize_madrid.py <directory> 6` with NumPy and Pillow available. The script checks the image hash.
 
+### Held-out Madrid braking event and backup replacement
+
+The [locked protocol](P2_Reviewer_Reproducibility/madrid_holdout/protocol.json) selects the 50 s braking event in Fig. 7 and the first row of Table 1 of [Cascetta et al.](https://doi.org/10.1016/j.measurement.2021.109793). This is a separate event from Fig. 6 in the same Madrid Line 10B measurement campaign. The [digitised samples](P2_Reviewer_Reproducibility/madrid_holdout/madrid-fig7-trace.csv) drive the declared two-inverter benchmark. The fixed allowance comes from the FCH2Rail outbound development case. The 0.5% service comparison applies in braking. A separate absolute phase-current check uses the model's 0.49 A zero-drop deadband after 0.5 s of the added rest. The 36 policies share the executed first block. The test compares schedule selection at the fixed allowance and separately tests whether a certified replacement at 10 s can complete after the update at 30 s is missed.
+
+Run in the pinned environment from `P2_Reviewer_Reproducibility`.
+
+~~~powershell
+$madridHoldoutRun = Join-Path $run 'madrid-holdout'
+& $Python -I -B madrid_holdout/run_holdout.py . $madridHoldoutRun --workers 4
+& $Python -I -B madrid_holdout/verify_holdout.py $madridHoldoutRun
+~~~
+
+Use `madrid_holdout/replay` as the verifier argument to audit the [archived scores and actions](P2_Reviewer_Reproducibility/madrid_holdout/replay). The verifier checks the 36 rows, the service and budget decisions, the distinct accepted action sequence, and the dropout log. To regenerate the digitisation, save the [original Fig. 7 image](https://ars.els-cdn.com/content/image/1-s2.0-S0263224121007454-gr7_lrg.jpg) as `madrid-fig7-large.jpg` in a separate directory and run `madrid_dc/digitize_madrid.py <directory> 7` with NumPy and Pillow. The runner checks the frozen resulting trace hash.
+
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
 ## Supporting checks
