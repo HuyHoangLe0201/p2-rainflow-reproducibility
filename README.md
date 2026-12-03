@@ -203,6 +203,26 @@ $motorRun = Join-Path $run 'motor-current'
 
 Use `motor_current/replay` as the final verifier argument to audit the [archived results](P2_Reviewer_Reproducibility/motor_current/replay). For digitisation, download the [CC BY author article PDF](https://tse.csu.edu.cn/cn/issue/p_20251218000295/p_20251218000314/files/881F5814A563BC4DAB7CE8810D9936AE.pdf). Extract the unique embedded 1208 by 735 raster on page 4 as JPEG (image xref 96 in the archived publisher PDF). Run `motor_current/digitize_yu.py <JPEG> <output CSV>` in an environment with Pillow and NumPy. The protocol preserves both source-image and CSV hashes. Missing red pixels are recorded as NaN and excluded from the paired amplitude check.
 
+### Paired measured phase-current acquisitions
+
+The [protocol](P2_Reviewer_Reproducibility/phase_current/protocol.json) uses [Fedele et al., Fig. 11(c,d)](https://doi.org/10.1109/JESTPE.2022.3181515). Both acquisitions are steady motoring points from the same scaled rail-traction rig and NPC-based multi-source inverter. Panel (c) is the development input; panel (d) is the evaluation input. The case extends fitted fundamental current references to identical modeled 30 s duties with 5 s electrical rest. The conventional 3L-NPC model and its existing thermal and service rules apply to both. The battery interface and actual bench loss and temperature dynamics are outside this benchmark.
+
+The evaluator fits the first half of phase A. It reports the error on the remaining phase A samples and on the separately plotted measured phase B. A single amplitude scale determined from the development acquisition applies to both cases. To regenerate the archived CSV files, obtain the [publisher PDF via EPFL](https://infoscience.epfl.ch/bitstreams/f932bef6-03a8-4be9-bdad-01ed4e7119ea/download) and run `phase_current/digitize_fedele.py <PDF> <directory>` with PyMuPDF and NumPy. The script recovers the plotted paths. The source figures and raw instrumentation files are not bundled.
+
+Run from `P2_Reviewer_Reproducibility` using the pinned Python environment and a fresh output directory.
+
+~~~powershell
+$pair = New-Item -ItemType Directory (Join-Path $run 'phase-current')
+& $Python -B phase_current/run_phase_pair.py . development (Join-Path $pair.FullName 'development') --workers 4
+$dev = Join-Path $pair.FullName 'development/result.json'
+$budget = Join-Path $pair.FullName 'budget-lock.json'
+& $Python -B phase_current/run_phase_pair.py . lock $budget --development $dev
+& $Python -B phase_current/run_phase_pair.py . holdout (Join-Path $pair.FullName 'holdout') --development $dev --budget-file $budget --workers 4
+& $Python -I -B phase_current/verify_phase_pair.py $pair.FullName
+~~~
+
+Use `phase_current/replay` as the verifier argument for the [archived development and holdout](P2_Reviewer_Reproducibility/phase_current/replay). The lock ties the numerical allowance to the exact development result. The evaluator compares thermal, hard and fixed soft selection on a single holdout library at the 0.5% service setting.
+
 To replay the 64 policies and run the charge and sensitivity checks, follow the [extended commands](P2_Reviewer_Reproducibility/README.md#extended-numerical-evidence-27-november-2026). The [additional replay commands](P2_Reviewer_Reproducibility/README.md#glm-referee-follow-up-26-november-2026) cover the common backup, prefix rejection and 36 s mapping.
 
 ## Supporting checks
