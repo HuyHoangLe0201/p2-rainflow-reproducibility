@@ -1,0 +1,38 @@
+{
+  "comparison": "nonoverlapping opposite-direction traversals of the same 4255 m interstation link, with equal retained dwell",
+  "intervals_s": {"development": [882, 1130], "holdout": [8391, 8639]},
+  "holdout_choice": "Independently of converter results, use the reverse traversal of the development link on the public round trip. Match one complete movement and its 59 s stationary dwell on the original clock.",
+  "source_dataset": "https://doi.org/10.5281/zenodo.6359030",
+  "source_sha256": {
+    "simulated_trajectory": "8f7fe00e564487c2a1934f0613d0e4c01a858a2d0b4e58525067cde9e4e18638",
+    "characteristic_traction_curve": "6f5766f199344b820fe353affeca445a6faaae3e8b440ea9288124765fcf5222",
+    "characteristic_maximal_electrical_breaking_curve": "266a0ba387eb3a7df6c02e663c526795c8d39b7b95a0d5851bef50331499d007"
+  },
+  "baseline_repo": "167206332ec3d7bc255564961a75b5ab854c4861",
+  "dt_s": 0.0002,
+  "link_voltage_V": 1800,
+  "equivalent_three_phase_groups": 3,
+  "mechanical_electrical_efficiency": 1.0,
+  "mapping": "Interpolate speed and signed wheel power on the source clock. Clamp wheel power by v times the corresponding published traction or electrical braking force at that speed. Allocate that signed power equally to three illustrative groups. Map the magnitude per group to current crest from balanced three-phase fundamental power at phase voltage m*Vdc/sqrt(3) and the fixed directional power factors. Treat braking demand above the electrical envelope as external to the inverter. The phasor mapping is lossless, with no energy-storage acceptance limit. These are benchmark assumptions, not an identified FCH2Rail drivetrain.",
+  "speed_reference_m_s": 29.1666913852157,
+  "traction_modulation": [0.30, 0.65],
+  "braking_modulation": [0.30, 0.40],
+  "traction_power_factor": 0.95,
+  "braking_power_factor": -0.90,
+  "electrical_frequency_Hz": [10, 140],
+  "cold_start_C": 40.0,
+  "boundaries_s": [60, 120],
+  "weights": [[0.0, 0.0, 0.0], [0.24, 0.0, 0.0], [0.0, 0.08, 0.0], [0.48, 0.08, 0.0], [1.5, 0.5, 0.0], [0.0, 1.5, 0.0]],
+  "catalogue": "18 original-selector schedules: three legacy constant policies, all twelve one-change legacy policies at 60 or 120 s, and three stronger constant policies; add the three previously fixed Peng settings. Keep the same frozen catalogue in both windows.",
+  "peng": {
+    "weight_ratio_025": [0.25, 50, 0.01],
+    "lowest_matched_RF": [0.0001, 50, 0.01],
+    "lowest_matched_error": [1e-7, 10, 0.01]
+  },
+  "service": {"relative": 0.005, "phase_rms_additive_A": 0.05, "rms_cap_A": 92.4},
+  "budget_rule": "Take the midpoint between the pooled thermal optimum's maximum terminal charge and the smallest maximum charge among all service-matched candidates on the development interval. If the endpoints coincide use that common value. Freeze its absolute value; do not scale or recalibrate it on holdout.",
+  "selection": "Use the smallest tracking error among the screened original-family schedules with correct signed work as the service reference for each duty; apply the existing ranking to the pooled matched candidates. At holdout, report refuse/retain/change against the thermal optimum.",
+  "dropout_s": [60, 120],
+  "dropout_rule": "Only with an admissible initial backup, run the existing manager with both proposals missing at the two scheduled decisions and force replay through the end. Present an initially over-budget thermal candidate for rejection if applicable. If initialisation fails, verify refusal, execute no action and report dropout blocked.",
+  "success_criterion": "The holdout gate changes the thermal optimum to a service-matched schedule within the unchanged development budget, and that schedule completes on the original clock after both lost proposals."
+}
