@@ -206,4 +206,4 @@ pages=[f.replace('[pos=!htbp]','[p]') for f in figs.values()]
 tex=r'\documentclass[10pt]{article}\usepackage[a4paper,margin=21mm]{geometry}\usepackage{tikz}\usepackage{amsmath}\begin{document}'+'\n'
 tex+=('\n'+r'\clearpage'+'\n').join(pages)+'\n'+r'\end{document}'
 (out/'seven_figures.tex').write_text(tex,encoding='utf8')
-print('All seven figure sources match the reviewed manuscript.')
+print('All seven figure sources match the verified benchmark.')

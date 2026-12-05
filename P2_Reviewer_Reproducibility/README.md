@@ -1,9 +1,6 @@
 # Replay environment and evidence
 
-This directory contains the simulator, schedule catalogues, archives of replayed
-results, and scripts for the paper *Switching Schedule Selection for Rail Traction
-Inverters under Per-Device Rainflow Budgets*. Start with the
-[repository README](../README.md) for the schedule and figure entry points.
+Simulator, input data, switching catalogues and archived benchmark results. Start with the [repository README](../README.md).
 
 ## Environment and clean replay
 
@@ -48,26 +45,25 @@ Leave Python assertions enabled.
 - **Five mission catalogs.** The verifier recomputes service and budget counts
   from the 27 archived candidates per mission at both tolerances. At 0.5%,
   the counts within budget over matched are 9/15, 3/3, 0/6, 6/12 and 0/3.
-- **Appendix D and the numerical sensitivity audit.** The verifier checks 874
+- **Numerical sensitivity audit.** The verifier checks 874
   integer ranges, both scalar
   conversions at their endpoints, 515 input labels and 210 decision
   thresholds. The candidate metrics are archived.
-  For the Appendix D cases, use the archived IEEE 754 binary64 input
+  For the numerical sensitivity cases, use the archived IEEE 754 binary64 input
   representations and keep each case's specified conversion route. Intermediate
   rounding and a single final rounding can give different schedule decisions
   near the audited transitions.
-- **Appendix C and the electrothermal checks.** The rf_mechanism_20261119
+- **Electrothermal checks.** The rf_mechanism_20261119
   directory contains the original
-  chip-9 attribution JSON and figure. The JSON preserves the full/residual cycle
+  chip-9 attribution data. The JSON preserves the full/residual cycle
   endpoints, paired source and zero-arm scores, and hashes of its source files.
   The verifier recomputes paired contrasts and ratios for nine cases at two
   horizons from the recorded summaries. The raw full-state ODE traces are
-  outside this compact package. The remaining Appendix C references are supplied
-  as supporting archived evidence.
+  outside this compact package. 
 
 For compatibility, verification.json retains its original field names.
-The key appendix_A reports the Appendix D input-conversion audit. The key
-appendix_B reports the Appendix C paired rainflow attribution check.
+The key appendix_A reports the input-conversion audit. The key
+appendix_B reports the paired rainflow attribution check.
 
 The package verifies the declared deterministic model and library. HIL,
 physical lifetime validation and generalized mission optimization are outside its scope.
@@ -80,7 +76,7 @@ A Coruna–Ferrol–A Coruna simulated trajectory from the FCH2Rail dataset.
 Dataset DOI https://doi.org/10.5281/zenodo.6359030
 Source data licence https://creativecommons.org/licenses/by/4.0/
 The simulation reads the original samples for source seconds 0 through 194.
-The manuscript specifies the time compression and surrogate mapping.
+The FCH2Rail protocols record the time compression and surrogate mapping.
 Use the same locked environment from the previous section:
 
     & $Python -B DeCuong_4Bai/P2_sim/mission_rf_public_rail.py --trajectory "P2_PublicRail_FCH2Rail_20261122/A Coruna-Ferrol-A Coruna_simulated_trajectory.csv" --output public_case_replay --workers 4
@@ -92,7 +88,7 @@ is 7.439714 against the original budget of 6.738416. Input and source hashes,
 device charges and batch checks are recorded in P2_PublicRail_FCH2Rail_20261122/results.json.
 
 
-## Checks added for the revised manuscript
+## Checks added for the extended benchmark
 
 Run these standard-library scripts from this directory with the pinned Python interpreter.
 
@@ -100,7 +96,7 @@ Run these standard-library scripts from this directory with the pinned Python in
     & $Python -B verify_referee_cases.py . audit.json
 
 The first command recalculates the decision thresholds for all seven
-catalogues in the manuscript table, including the 36 s FCH2Rail mapping.
+benchmark catalogues, including the 36 s FCH2Rail mapping.
 The second checks the original 10 s acceptance and 20 s missing-proposal log,
 then matches the hard-budget sequence under
 alternative soft-penalty weights, and checks the FCH2Rail catalogue. The supplied
@@ -133,15 +129,12 @@ CPython 3.12.14 interpreter. Use fresh output names for repeated runs.
         Pop-Location
     }
 
-mission_curves.json and mission_curves.pdf are the reference observations
-and vector figure. The replay workflow is also checked from a clean checkout.
+mission_curves.json contains the reference observations. The replay workflow is also checked from a clean checkout.
 
 
-## GLM referee follow-up, 26 November 2026
+## Shared-backup, handoff and route-duration checks, 26 November 2026
 
-The original benchmark, figure files and original replay evidence are retained for
-the comparisons in the article. The local supplement adds three experiment
-records under followup_20261126. Run from the extracted reproducibility root
+The followup_20261126 directory contains three additional replay records. Run from the extracted reproducibility root
 with the pinned environment described above and fresh output directories.
 
     & $Python -B DeCuong_4Bai/P2_sim/mission_rf_two_outcomes.py --output followup_two_outcomes
@@ -202,19 +195,6 @@ Catalogue and enclosure result files are deterministic in the pinned
 environment. The desktop microbenchmark records local wall-clock values
 for fixed-size operations and its timings will vary between runs.
 
-## Colour result figures
+## Benchmark figures
 
-The manuscript embeds Figure 3 and Figure 4 as vector TikZ. Run the commands
-below from this directory with the replay Python selected
-above. They regenerate both vector figures directly from the checked device
-charges and mission curves already in this archive. Once the manuscript source
-has been extracted, the optional check compares the regenerated figure code
-against the blocks in main.tex.
-
-    & $Python .\figures\build_color_result_figures.py . .\colour_figures
-    & $Python .\figures\build_color_result_figures.py . .\colour_figures --verify-manuscript 'C:\path\to\main.tex'
-
-The PDF and Matplotlib plotting command in the earlier Figure 4 section
-are the monochrome archive preview. The same replay observations are used
-for both versions. The current manuscript's colour layout is generated by
-the TikZ command above.
+The [repository README](../README.md#reproduce-all-seven-benchmark-figures) gives the command to rebuild all seven benchmark figures and check the generated TikZ code.

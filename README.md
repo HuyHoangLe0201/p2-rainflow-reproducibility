@@ -1,10 +1,35 @@
-# Supervisory control of switching schedules for rail traction inverters under device-level rainflow budgets
+# Rainflow gate and replay benchmarks
 
-Reproducibility archive for the Control Engineering Practice manuscript by Huy Hoang Le and Kim-Anh Nguyen.
+Python library for selecting a switching continuation under per-device rainflow budgets. The benchmark archive includes inverter models, inputs, schedules and scripts to reproduce the numerical results.
 
-## Reproduce all seven manuscript figures
+## Connect your model
 
-Use Windows x86-64, CPython 3.10.19 and pdfLaTeX with TikZ, geometry and amsmath (tested with TeX Live 2026). Run in PowerShell from a short working path. For the exact paper version check out the full commit linked by the manuscript before creating the environment.
+Run from the repository root or install the local package with Python 3.10 or later using `python -m pip install .`. The gate uses the Python standard library. The simulator dependencies below apply to the benchmark scripts.
+
+~~~python
+from rainflow_gate import Outcome, select
+
+def replay(state, actions, outcome):
+    # Example model. Each pair bounds the complete suffix including cooldown.
+    charge = {"hold": (2, 2), "track": (4, 1)}[actions[0]]
+    return Outcome(charge, feasible=True)
+
+decision = select(
+    ("hold",), ("track",), state=None, settled=(1, 1),
+    budgets=(4, 4), outcomes=("nominal",), replay=replay,
+)
+assert decision.actions == ("hold",)
+~~~
+
+Pass the current state and rainflow memory to your replay function. Use the same device order for settled charge, budgets and additional charge. The adapter checks all step, service and terminal constraints for each declared outcome and reports a conservative additional charge per device. Include open cycles in terminal settlement. Supply the complete outcome set for the desired guarantee. Calling the gate with a missing or rejected proposal returns the retained suffix when that suffix remains certified. An invalid retained suffix raises an error. The gate uses one fixed action sequence across the declared outcomes.
+
+~~~powershell
+python -m unittest discover -s tests
+~~~
+
+## Reproduce all seven benchmark figures
+
+Use Windows x86-64, CPython 3.10.19 and pdfLaTeX with TikZ, geometry and amsmath (tested with TeX Live 2026). Run in PowerShell from a short working path. Check out the desired release commit before creating the environment.
 
 ~~~powershell
 git clone --branch p2-cep-checked-2026-12-05 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git p2
@@ -15,17 +40,17 @@ $Python = (Resolve-Path .venv/Scripts/python.exe).Path
 & $Python -I -m pip --isolated install --only-binary=:all: --require-hashes -r P2_Reviewer_Reproducibility/requirements-lock-win64.txt
 & $Python -I -m pip check
 $run = Join-Path $env:TEMP ("p2-figures-" + [guid]::NewGuid())
-& $Python -I -B paper_figures/reproduce.py $run
+& $Python -I -B figure_replay/reproduce.py $run
 ~~~
 
-The output contains seven_figures.pdf, seven inline LaTeX figure environments and the synthetic, steady and transition JSON records. Each complete figure environment and caption is checked against its SHA-256 digest from the reviewed manuscript (UTF-8, LF). The standalone PDF uses a different document class.
+The output contains seven_figures.pdf, seven inline LaTeX figure environments and the synthetic, steady and transition JSON records. Each complete figure environment and caption is checked against its SHA-256 digest from the verified benchmark (UTF-8, LF). The standalone PDF uses a different document class.
 
 Figures 1 and 2 are mechanism diagrams. Figures 3 and 6 replay the selected actions; the adapted Peng action sequence is regenerated and its digest checked. Figure 4 ranks the expanded pooled catalogue. Figure 5 checks each device against both archived modulation outcomes.
 
 Figure 7 replays the thermal and hard-budget schedules from their initial states on the 200 and 100 microsecond grids. On the fine grid each command is held for two steps and 100 half-steps preserve the 10 ms edge window. The first half-step after 26.6038 s fails the tracking guard (mask 16). The next boundary is recorded for electrical diagnosis only. To run just this experiment after the setup above:
 
 ~~~powershell
-& $Python -I -B paper_figures/transition.py P2_Reviewer_Reproducibility (Join-Path $env:TEMP "p2-transition.json")
+& $Python -I -B figure_replay/transition.py P2_Reviewer_Reproducibility (Join-Path $env:TEMP "p2-transition.json")
 ~~~
 ## Schedule catalogues
 
@@ -102,7 +127,7 @@ Run the following standard-library check from the same PowerShell session and di
 & $Python -I -B pool_audit.py . (Join-Path $run 'pool-audit.json')
 ~~~
 
-The audit rebuilds the service and budget decisions from the recorded phasewise current errors, signed work and device charges. It combines all 29 completed, positive-weight Peng settings using the common guards with each of the original and expanded catalogues. It repeats selection using the fixed thermal reference and a reference recomputed from each pool. The [result](P2_Reviewer_Reproducibility/pool-audit.json) contains the counts of settings and distinct switching sequences used in the paper.
+The audit rebuilds the service and budget decisions from the recorded phasewise current errors, signed work and device charges. It combines all 29 completed, positive-weight Peng settings using the common guards with each of the original and expanded catalogues. It repeats selection using the fixed thermal reference and a reference recomputed from each pool. The [result](P2_Reviewer_Reproducibility/pool-audit.json) contains the counts of settings and distinct switching sequences for the benchmark.
 
 ### FCH2Rail validation on the source clock
 
@@ -263,7 +288,7 @@ $joint = Join-Path $run 'joint-schedule'
 
 Use `joint_schedule/replay` as the verifier's second argument to check the [archived catalogue and switching witnesses](P2_Reviewer_Reproducibility/joint_schedule/replay). The verifier checks the common selection and both tolerance diagnostics. The runner replays every selected sequence and calculates arithmetic charge bounds on simulated temperature samples.
 
-The two manuscript figures for this case use the [archived 0.1 s replay samples](P2_Reviewer_Reproducibility/joint_schedule/figures/phase_curves.json) and the common catalogue above. Regenerate both TikZ figures from the same working directory.
+The two benchmark figures for this case use the [archived 0.1 s replay samples](P2_Reviewer_Reproducibility/joint_schedule/figures/phase_curves.json) and the common catalogue above. Regenerate both TikZ figures from the same working directory.
 
 ~~~powershell
 $curves = Join-Path $run 'phase-curves.json'
