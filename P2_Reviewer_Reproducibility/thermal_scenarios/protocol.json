@@ -1,0 +1,60 @@
+{
+  "budget": "6.738416227606914",
+  "service": "frozen nominal thermal reference, primary 0.5% plus 0.05 A, signed work tolerance 0.5%",
+  "scenarios": {
+    "nominal_hard": {
+      "tau": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "R": 1.0
+    },
+    "all_fast": {
+      "tau": [
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "R": 1.0
+    },
+    "all_slow": {
+      "tau": [
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "R": 1.0
+    },
+    "mixed_R": {
+      "tau": [
+        0.8,
+        1.2,
+        0.8,
+        1.2
+      ],
+      "R": 1.15
+    },
+    "mixed_reversed_R": {
+      "tau": [
+        1.2,
+        0.8,
+        1.2,
+        0.8
+      ],
+      "R": 1.15
+    }
+  },
+  "rules": "same actions in every scenario; survive replay, terminal and service guards; compare worst per-device outward terminal interval to budget",
+  "candidates": [
+    "f96d9c2a7661509e23f5dc202793f46bb3fec86cb778973e9c922538bc51f5f5",
+    "ae1d953c35e0af4feb27335683589d1a440edffb8e475da5b6a209e557f6ee3d",
+    "777c7f9d1e70308a7c3f429bf1dba8c2e348b852d7439511c12b3a89196d9596",
+    "c087181f8401db939dfb95ebfb85c0287c28f55acbf5a03e6de4c916e931bf63",
+    "fe2c0684befde3bdfaff1e4559d7e4adb21f1de110fe647c48e3e80041d31206"
+  ],
+  "source": "44d4ede2992765516c451f309f623530679eb62a31d1ae622952b7bbc615410a"
+}

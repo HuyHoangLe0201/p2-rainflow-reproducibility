@@ -354,3 +354,14 @@ The unmodified FCH2Rail trajectory is from Sebastian Herwartz-Polster and Floria
 
 The bundled rainflow implementation retains its [original licence](P2_Reviewer_Reproducibility/DeCuong_4Bai/P2_sim/vendor/RAINFLOW_LICENSE.txt).
 
+
+## Common schedule across thermal scenarios
+
+From the repository root, with the pinned Python environment set up as above, run:
+
+~~~powershell
+$thermal = Join-Path $env:TEMP ("thermal-gate-" + [guid]::NewGuid())
+& $Python -I -B P2_Reviewer_Reproducibility/thermal_scenarios/replay_gate.py P2_Reviewer_Reproducibility $thermal
+~~~
+
+The experiment rechecks five distinct schedules that met the original service rule. It keeps the same schedule through each of five thermal scenarios, including the nominal model. The terminal bounds apply to the recorded temperature samples. The reported common bound for each device is the maximum of its interval endpoints across scenarios. This is a finite scenario check with a fixed demand, reference and budget. The folder contains the protocol and per-device results.
