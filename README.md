@@ -1,9 +1,32 @@
-# P2 traction-inverter reproducibility
+# Supervisory control of switching schedules for rail traction inverters under device-level rainflow budgets
 
-Code and data for *Switching Schedule Selection for Rail Traction Inverters under Per-Device Rainflow Budgets* by Huy Hoang Le and Kim-Anh Nguyen. The experiments use a simulated three-level neutral-point-clamped inverter.
+Reproducibility archive for the Control Engineering Practice manuscript by Huy Hoang Le and Kim-Anh Nguyen.
 
-This revision also supports *Supervisory switching control of rail traction inverters under device-level rainflow budgets*. The added check reruns the main catalogue and isolates the effect of counting cycles still open at the end of the duty.
+## Reproduce all seven manuscript figures
 
+Use Windows x86-64, CPython 3.10.19 and pdfLaTeX with TikZ, geometry and amsmath (tested with TeX Live 2026). Run in PowerShell from a short working path. For the exact paper version check out the full commit linked by the manuscript before creating the environment.
+
+~~~powershell
+git clone --branch p2-cep-checked-2026-12-05 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git p2
+Set-Location p2
+if ((python --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
+python -I -m venv .venv
+$Python = (Resolve-Path .venv/Scripts/python.exe).Path
+& $Python -I -m pip --isolated install --only-binary=:all: --require-hashes -r P2_Reviewer_Reproducibility/requirements-lock-win64.txt
+& $Python -I -m pip check
+$run = Join-Path $env:TEMP ("p2-figures-" + [guid]::NewGuid())
+& $Python -I -B paper_figures/reproduce.py $run
+~~~
+
+The output contains seven_figures.pdf, seven inline LaTeX figure environments and the synthetic, steady and transition JSON records. Each complete figure environment and caption is checked against its SHA-256 digest from the reviewed manuscript (UTF-8, LF). The standalone PDF uses a different document class.
+
+Figures 1 and 2 are mechanism diagrams. Figures 3 and 6 replay the selected actions; the adapted Peng action sequence is regenerated and its digest checked. Figure 4 ranks the expanded pooled catalogue. Figure 5 checks each device against both archived modulation outcomes.
+
+Figure 7 replays the thermal and hard-budget schedules from their initial states on the 200 and 100 microsecond grids. On the fine grid each command is held for two steps and 100 half-steps preserve the 10 ms edge window. The first half-step after 26.6038 s fails the tracking guard (mask 16). The next boundary is recorded for electrical diagnosis only. To run just this experiment after the setup above:
+
+~~~powershell
+& $Python -I -B paper_figures/transition.py P2_Reviewer_Reproducibility (Join-Path $env:TEMP "p2-transition.json")
+~~~
 ## Schedule catalogues
 
 | Dataset | Contents |
@@ -21,7 +44,7 @@ The catalogues distinguish policy combinations from unique switching sequences. 
 Use Windows x86-64 and CPython **3.10.19**. We verified the Anaconda build with the pinned wheels and hashes below. Start with that interpreter on the PowerShell path and clone from a short working directory.
 
 ```powershell
-git clone --branch p2-cep-warsaw-thermal-2026-12-03 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
+git clone --branch p2-cep-checked-2026-12-05 https://github.com/HuyHoangLe0201/p2-rainflow-reproducibility.git
 Set-Location p2-rainflow-reproducibility
 $base = (Get-Command python -CommandType Application | Select-Object -First 1).Source
 if ((& $base --version) -ne "Python 3.10.19") { throw "Select CPython 3.10.19." }
@@ -305,3 +328,4 @@ To replay the 64 policies and run the charge and sensitivity checks, follow the 
 The unmodified FCH2Rail trajectory is from Sebastian Herwartz-Polster and Florian Kühlkamp, German Aerospace Center (DLR). [Zenodo dataset](https://doi.org/10.5281/zenodo.6359030) · [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/)
 
 The bundled rainflow implementation retains its [original licence](P2_Reviewer_Reproducibility/DeCuong_4Bai/P2_sim/vendor/RAINFLOW_LICENSE.txt).
+
