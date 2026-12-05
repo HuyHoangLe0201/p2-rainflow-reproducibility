@@ -72,10 +72,9 @@ for r in unique.values():
                         charge=plan.damage.tolist(),lower=[decimal_bound(lo,False) for lo,hi in bounds],
                         upper=[decimal_bound(hi,True) for lo,hi in bounds])
         record['checks'][name]=info
-        print(r['policy'],name,info['service'],max(info.get('upper',['-'])),flush=True)
+        print(r['policy'],name,info['service'],max(map(Decimal, info['upper'])) if 'upper' in info else '-',flush=True)
     if all(info['service'] for info in record['checks'].values()):
         record['common_upper']=[str(max(Decimal(row['upper'][j]) for row in record['checks'].values())) for j in range(30)]
         record['common_lower']=[str(max(Decimal(row['lower'][j]) for row in record['checks'].values())) for j in range(30)]
     records.append(record)
 (out/'result.json').write_text(json.dumps(records,indent=2))
-
