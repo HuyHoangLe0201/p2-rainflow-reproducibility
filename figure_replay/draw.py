@@ -97,7 +97,7 @@ def curves(case):
             for v in [-100,100]:node(80,E(v),str(v),'anchor=east,font=\\sffamily\\scriptsize')
         row=c[k];T=row['t_rf'][-1];rf=np.array(row['rf'])/d['budget'];R=lambda v:y+v*10.5
         if n==0:
-            for value in [0,1]:node(121,R(value),str(int(100*value)),'anchor=east,font=\sffamily\scriptsize')
+            for value in [0,1]:node(121,R(value),str(int(100*value)),r'anchor=east,font=\sffamily\scriptsize')
         seg(122,R(1),153,R(1),'black!65,dashed')
         path([(122+23*t/T,R(v)) for t,v in zip(row['t_rf'],rf)],colors[k]+',line width=.85pt')
         seg(147,y,147,y+13,'black!32,densely dotted')
@@ -136,40 +136,72 @@ assert len(rank)==20 and sum(r['rf']<=B for r in rank)==14
 assert [p['source'] for p in rank[:3]]==['Original family','Peng','Original family']
 assert rank[0]['rf']>B and all(r['rf']<=B for r in rank[1:3])
 ref=sweep['reference'];assert rank[0]['id']==ref['hard_thermal']['actions_sha256'] and rank[2]['id']==ref['hard_RF']['actions_sha256']
-head(1,45,'Tracking rank');head(49,45,'RMS error (A)');head(88,45,'Terminal charge relative to budget')
-rect(0,20.2,152,29.2,'fill=blue!7')
-origin=119
-seg(origin,6,origin,38,'black!70,dashed')
-for i,(r,k,nm) in enumerate(zip(rank,['thermal','peng','hard'],['Thermal limit','Adapted Peng','Original hard RF'])):
-    y=35-10*i;delta=r['rf']-B
-    x=origin+118*delta
-    node(2,y,str(i+1),'anchor=west');node(10,y,nm,'anchor=west')
-    node(60,y,f"{r['rms']:.4f}")
-    seg(origin,y,x,y,colors[k]+',line width=1.25pt');mark(x,y,k,1.25)
-    node(x+(1.9 if delta>0 else -1.9),y,f'{delta:+.3f}',('anchor=west' if delta>0 else 'anchor=east'))
-node(140,25,'Selected',r'font=\sffamily\footnotesize\bfseries');node(origin,3,'0');node(93,3,'Within budget');node(141,3,'Over budget')
-finish('poolmap',49,'Why the gate selects the adapted Peng schedule. The three lowest RMS errors are shown among 20 distinct service-matched sequences in the expanded pool. A negative charge difference meets the budget of 6.738416. The first row fails. The shaded row has the smallest tracking error among the 14 feasible sequences.')
-# Device-resolved common continuation accounting.
+
+# The selected sequence is the leftmost marker in the admissible region.
+X=lambda ma:18+1.55*ma
+Y=lambda margin:14+101*(margin+.229)
+left,right=18,147
+bottom,top=14,61
+zero=Y(0)
+rect(left,bottom,right,zero,'fill=blue!6')
+for tick in [0,20,40,60,80]:
+    x=X(tick)
+    seg(x,bottom,x,top,'grid')
+    node(x,10,str(tick))
+for tick in [-.2,-.1,0,.1,.2]:
+    y=Y(tick)
+    seg(left,y,right,y,'black!65,dashed' if tick==0 else 'grid')
+    node(16,y,f'{tick:.1f}' if tick else '0','anchor=east')
+seg(left,bottom,right,bottom)
+node(83,4,'Extra RMS current error relative to the best tracker (mA)')
+node(1,38,'Terminal charge minus budget','rotate=90')
+node(145,zero+1.2,'Budget limit','anchor=south east')
+node(145,zero-1.2,'Admissible','anchor=north east')
+def xrank(row):return X(1000*(row['rms']-rank[0]['rms']))
+def yrank(row):return Y(row['rf']-B)
+for row in rank[3:]:
+    mark(xrank(row),yrank(row),'peng' if row['source']=='Peng' else 'black',.87,True)
+x0,y0=xrank(rank[0]),yrank(rank[0])
+mark(x0,y0,'thermal',1.17)
+node(x0+3,y0+1.2,'Best tracker: rejected','anchor=south west')
+x1,y1=xrank(rank[1]),yrank(rank[1])
+x2,y2=xrank(rank[2]),yrank(rank[2])
+mark(x1,y1,'peng',1.48)
+mark(x2,y2,'hard',1.05)
+path([(x1-1,y1+1),(x1-4,26),(x1-4,32)],'violet,line width=.5pt')
+node(x1-5,33,r'\textbf{Peng selected}','anchor=south west,text=violet')
+path([(x2+.5,y2-1),(x2+4,16.5),(x2+16,16.5)],'blue,line width=.5pt')
+node(x2+17,16.5,'Original hard-budget selection','anchor=west,text=blue')
+mark(40,65,'black',.87,True);node(42,65,'Original generator','anchor=west')
+mark(87,65,'peng',.95,True);node(89,65,'Adapted Peng','anchor=west')
+finish('poolmap',69,'Schedule selection in the pooled benchmark. Each marker denotes a distinct service-matched sequence. The zero line separates the 14 budget-admissible sequences from the 6 rejected sequences. Moving left improves tracking. The selected Peng schedule is the leftmost point in the shaded region.')
+
+# Headroom after the componentwise worst of both declared outcomes.
 data=read(root/'followup_20261126/two_outcomes/results.json')
 C=np.array(data['initial_settled_RF']);V=np.array(data['V_per_device']);total=C+V
 np.testing.assert_allclose(total,np.maximum(*[o['RF'] for o in data['outcomes']]))
-assert total.argmax()==29
-head(1,54,'Charge committed at the 10 s boundary')
-rect(75,53,79,55,'fill=black!72');node(81,54,'Settled','anchor=west')
-rect(99,53,103,55,'fill=black!26');node(105,54,'Worst remaining reserve','anchor=west')
-Y=lambda v:12+4.8*v
-for v in [0,2,4,6]:node(8,Y(v),str(v),'anchor=east');seg(10,Y(v),148,Y(v),'grid')
-seg(10,Y(B),149,Y(B),'black,dashed');node(10,Y(B)+1,'Budget 6.738','anchor=south west')
-
-for j,(c,v) in enumerate(zip(C,total)):
-    phase,dev=divmod(j,10);x=12+13.5*dev+3.4*phase
-    rect(x,12,x+2.8,Y(v),'fill=black!25');rect(x,12,x+2.8,Y(c),'fill=black!72')
-for dev,name in enumerate(['$T_1$','$T_2$','$T_3$','$T_4$','$D_1$','$D_2$','$D_3$','$D_4$','$D_{cU}$','$D_{cL}$']):
-    x=12+13.5*dev;seg(x,10,x+9.6,10);node(x+4.8,6,name)
-node(147,48,'Phase C: margin 0.1487','anchor=east')
-seg(144,47,141.7,Y(total[-1])+.35,'black!60')
-finish('common',59,'Common-backup charge by semiconductor position. Each triplet shows phases A, B and C from left to right. Dark segments are the charge settled at 10~s; light segments are the larger reserve across the two modulation outcomes. The four transistor positions are followed by four diode positions and the upper and lower clamping diodes. The smallest margin occurs at the lower clamping diode of phase C.')
-
+margin=data['budget']-total
+assert margin.argmin()==29 and np.all(margin>0)
+np.testing.assert_allclose(margin.min(),data['minimum_device_margin'])
+devs=[r'$T_1$',r'$T_2$',r'$T_3$',r'$T_4$',r'$D_1$',r'$D_2$',r'$D_3$',r'$D_4$',r'$D_{cU}$',r'$D_{cL}$']
+positions=[20,66,112]
+Y=lambda j:61-5*j
+rect(6,Y(9)-2.5,149,Y(9)+2.5,'fill=blue!7')
+for j,label in enumerate(devs):node(15,Y(j),label,'anchor=east')
+for phase,left in enumerate(positions):
+    X=lambda value:left+value*5.8
+    head(left,68,'Phase '+'ABC'[phase])
+    for tick in [0,2,4,6]:
+        x=X(tick)
+        seg(x,13,x,63,'black!60' if tick==0 else 'grid')
+        node(x,9,str(tick))
+    for j,m in enumerate(margin[phase*10:phase*10+10]):
+        y=Y(j);critical=(phase==2 and j==9)
+        seg(left,y,X(m),y,'blue,line width=1pt' if critical else 'black!40,line width=.55pt')
+        mark(X(m),y,'hard' if critical else 'black',1.07 if critical else .76,not critical)
+        if critical:node(X(m)+2.3,y,r'\textbf{0.1487}','anchor=west,text=blue')
+node(84,3,'Budget remaining after the worst outcome (charge units)')
+finish('common',72,'Budget remaining with one common backup. For every device the margin is its budget minus the settled charge and the larger remaining charge across the two prescribed outcomes. Zero marks budget exhaustion. The lower clamping diode in phase C has the smallest margin. $T$ denotes a transistor, $D$ an associated diode, and $D_{cU}$ and $D_{cL}$ the upper and lower clamping diodes.')
 curves('steady')
 data=json.loads((out/'transition.json').read_bytes())
 ticks=[26.6037,26.6038,26.6039,26.6040];x=[14,54,94,134]
