@@ -1,0 +1,83 @@
+{
+  "scope": "Desktop measured medians; not deployed-controller timing; bound construction excluded",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "python": "3.10.19",
+  "numpy": "2.2.6",
+  "action_array_bytes": 2400000,
+  "one_action_array_bytes": 1200000,
+  "acceptance_at_10_s": {
+    "repetitions": 101,
+    "median_us": 20028.9,
+    "p95_us": 31746.7,
+    "max_us": 83143.5,
+    "iqr_us": 5512.149999999998
+  },
+  "prefix_check_at_20_s": {
+    "repetitions": 101,
+    "median_us": 25853.3,
+    "p95_us": 37232.7,
+    "max_us": 78512.2,
+    "iqr_us": 4697.25
+  },
+  "precomputed_budget_scans": [
+    {
+      "candidates": 27,
+      "outcomes": 1,
+      "devices": 30,
+      "charge_storage_bytes": 6480,
+      "repetitions": 1001,
+      "median_us": 31.8,
+      "p95_us": 63.7,
+      "max_us": 3094.3,
+      "iqr_us": 8.0
+    },
+    {
+      "candidates": 64,
+      "outcomes": 1,
+      "devices": 30,
+      "charge_storage_bytes": 15360,
+      "repetitions": 1001,
+      "median_us": 49.3,
+      "p95_us": 108.2,
+      "max_us": 1300.1,
+      "iqr_us": 7.049999999999997
+    },
+    {
+      "candidates": 64,
+      "outcomes": 2,
+      "devices": 30,
+      "charge_storage_bytes": 30720,
+      "repetitions": 1001,
+      "median_us": 44.9,
+      "p95_us": 84.2,
+      "max_us": 2367.5,
+      "iqr_us": 5.250000000000007
+    },
+    {
+      "candidates": 64,
+      "outcomes": 8,
+      "devices": 30,
+      "charge_storage_bytes": 122880,
+      "repetitions": 1001,
+      "median_us": 47.8,
+      "p95_us": 95.5,
+      "max_us": 602.1,
+      "iqr_us": 5.0
+    },
+    {
+      "candidates": 64,
+      "outcomes": 8,
+      "devices": 60,
+      "charge_storage_bytes": 245760,
+      "repetitions": 1001,
+      "median_us": 57.9,
+      "p95_us": 102.5,
+      "max_us": 407.1,
+      "iqr_us": 7.6499999999999915
+    }
+  ],
+  "cpu_model": "AMD Ryzen 5 5500U",
+  "physical_cores": 6,
+  "logical_processors": 12
+}

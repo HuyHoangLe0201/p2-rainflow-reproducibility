@@ -365,3 +365,11 @@ $thermal = Join-Path $env:TEMP ("thermal-gate-" + [guid]::NewGuid())
 ~~~
 
 The experiment rechecks five distinct schedules that met the original service rule. It keeps the same schedule through each of five thermal scenarios, including the nominal model. The terminal bounds apply to the recorded temperature samples. The reported common bound for each device is the maximum of its interval endpoints across scenarios. This is a finite scenario check with a fixed demand, reference and budget. The folder contains the protocol and per-device results.
+
+The same directory includes an additional desktop handoff benchmark with latency quantiles and raw action-array storage. With the replay environment active:
+
+~~~powershell
+& $Python -I -B P2_Reviewer_Reproducibility/thermal_scenarios/timing.py P2_Reviewer_Reproducibility (Join-Path $env:TEMP "thermal-handoff-timing.json")
+~~~
+
+Timing varies with the host. The measurements cover the specified replacement and prefix-rejection operations, excluding construction of the charge bounds. Action-array bytes exclude Python containers, the ledger and other process memory.
