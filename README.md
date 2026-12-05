@@ -373,3 +373,11 @@ The same directory includes an additional desktop handoff benchmark with latency
 ~~~
 
 Timing varies with the host. The measurements cover the specified replacement and prefix-rejection operations, excluding construction of the charge bounds. Action-array bytes exclude Python containers, the ledger and other process memory.
+
+To compare a fixed schedule with case-informed selection from the same frozen library:
+
+~~~powershell
+& $Python -I -B P2_Reviewer_Reproducibility/thermal_scenarios/information_bound.py (Join-Path $env:TEMP "thermal-information-bound.json")
+~~~
+
+The case-informed calculation lets the selector know the thermal case before the first action. It can choose any complete sequence in the frozen library. The script checks the resulting budget floors from the stored terminal charge intervals.

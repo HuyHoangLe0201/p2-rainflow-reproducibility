@@ -1,0 +1,40 @@
+{
+  "budget": "6.738416227606914",
+  "fixed_floor": [
+    "19.0899376024",
+    "19.0960496124"
+  ],
+  "case_informed_floor": [
+    "19.0899376024",
+    "19.0960496124"
+  ],
+  "worst_case": "mixed_R",
+  "case_floors": {
+    "nominal_hard": {
+      "floor_lower": "6.5725972464",
+      "floor_upper": "6.5750783976",
+      "admitted_with_upper_bound": 3
+    },
+    "all_fast": {
+      "floor_lower": "13.1364804381",
+      "floor_upper": "13.1410836368",
+      "admitted_with_upper_bound": 0
+    },
+    "all_slow": {
+      "floor_lower": "3.9778730628",
+      "floor_upper": "3.9794200677",
+      "admitted_with_upper_bound": 5
+    },
+    "mixed_R": {
+      "floor_lower": "19.0899376024",
+      "floor_upper": "19.0960496124",
+      "admitted_with_upper_bound": 0
+    },
+    "mixed_reversed_R": {
+      "floor_lower": "10.5376091076",
+      "floor_upper": "10.5411431428",
+      "admitted_with_upper_bound": 0
+    }
+  },
+  "scope": "Five archived fixed action sequences and five prescribed thermal replays"
+}
